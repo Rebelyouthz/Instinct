@@ -91,6 +91,19 @@ h2{color:#5ad0ff;letter-spacing:2px;font-size:17px;margin:14px 0 8px}
 .modbtn.on{background:#3a2f10;box-shadow:0 0 8px #ffd34d66}
 .modbtn.locked{opacity:.4;border-color:#4a5a72;color:#9aa7b5}
 .modslot{font-size:12px;display:block;margin-top:4px;text-align:left}
+/* In short landscape, align the score and multiplier rather than stacking
+   the status panel into the shield. Leave the controls at their usual reach. */
+@media (max-height:331px) and (orientation:landscape){
+ #hud>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;padding-top:4px;padding-bottom:4px;min-width:0}
+ #hud #score{grid-column:1;font-size:20px;line-height:1;min-width:0}
+ #hud #mult{grid-column:2;align-self:end;text-align:right;font-size:11px;line-height:1.18;padding-bottom:1px}
+ #hud :is(#hpwrap,#signalHP,#xpwrap,#zone){grid-column:1/-1;min-width:0}
+ #hud #hpwrap{height:7px;margin-top:3px}
+ #hud #xpwrap{height:4px;margin-top:3px}
+ #hud #zone{margin-top:3px}
+ #hud #signalHP{line-height:1.10}
+}
+
 </style>
 <style>
 #menu.on{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;justify-content:safe center!important;align-content:normal!important;gap:8px!important;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding-inline:max(16px,env(safe-area-inset-left,0px))!important;background:radial-gradient(ellipse at 54% 12%,#173237 0,transparent 49%),linear-gradient(180deg,#101a23,#080f15 70%)!important}
@@ -219,7 +232,10 @@ body.signalCampHasSummary #signalCampTrail{top:calc(max(8px,env(safe-area-inset-
 #death .btn{min-height:44px;font-size:13px;width:min(100%,385px);margin:2px 0;touch-action:manipulation}#death .btn.gold{background:#43351c}
 #signalBuildFromResult[hidden],#signalAftertoneButton[hidden],#v12reward[hidden]{display:none!important}
 #v12reward{overflow:auto;align-items:safe center}.signalBuildPanel{max-height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;width:min(100%,455px);padding:13px;border-radius:14px;border:1px solid #517f82;color:#e0efec;background:#101e28;box-shadow:0 16px 60px #030a11d9}
-#signalBuildLog{overflow:hidden;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));animation:none}.signalBuildPanel header{text-align:center}.signalBuildPanel h2{font-size:23px;color:#a3ebe0;letter-spacing:.08em;margin:1px 0}.signalBuildWhere{margin:3px 0 4px;color:#b9d0d0;font:12px system-ui}.signalBuildScroll{padding:5px 6px 7px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;scrollbar-width:thin}.signalBuildCounters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.signalBuildCounters>div{background:#1d3440;border:1px solid #49817a82;border-radius:7px;padding:5px 2px;min-width:0;text-align:center}.signalBuildCounters b{display:block;font:700 17px monospace;color:#aef6df}.signalBuildCounters span{display:block;color:#c6dddd;font:10px/1.14 system-ui;overflow-wrap:anywhere}.signalBuildPanel h3{font:700 13px system-ui;color:#ffdd9f;margin:10px 0 4px}.signalBuildPanel ul,.signalBuildPanel ol{padding-left:20px;margin:0}.signalBuildPanel li,.signalBuildPanel .signalBuildScroll p{font:13px/1.3 system-ui;overflow-wrap:anywhere;padding:4px 0;border-bottom:1px solid #41606870}.signalBuildPanel .signalBuildReason{color:#ffcbb6;margin:4px 0;padding:5px 0}.signalBuildPanel .btn{margin:0;min-height:44px;flex:none;align-self:center}.signalBuildScroll:focus-visible{outline:2px solid #aef6df;outline-offset:-2px}@media(max-height:360px){.signalBuildPanel{gap:3px;padding:8px}.signalBuildPanel h2{font-size:18px}.signalBuildWhere{margin:0 0 2px}}
+#signalBuildLog{position:fixed;inset:0;z-index:30;background:#060c14ed;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));animation:none}.signalBuildPanel header{text-align:center}.signalBuildPanel h2{font-size:23px;color:#a3ebe0;letter-spacing:.08em;margin:1px 0}.signalBuildWhere{margin:3px 0 4px;color:#b9d0d0;font:12px system-ui}.signalBuildScroll{padding:5px 6px 7px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;scrollbar-width:thin}.signalBuildCounters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.signalBuildCounters>div{background:#1d3440;border:1px solid #49817a82;border-radius:7px;padding:5px 2px;min-width:0;text-align:center}.signalBuildCounters b{display:block;font:700 17px monospace;color:#aef6df}.signalBuildCounters span{display:block;color:#c6dddd;font:10px/1.14 system-ui;overflow-wrap:anywhere}.signalBuildPanel h3{font:700 13px system-ui;color:#ffdd9f;margin:10px 0 4px}.signalBuildPanel ul,.signalBuildPanel ol{padding-left:20px;margin:0}.signalBuildPanel li,.signalBuildPanel .signalBuildScroll p{font:13px/1.3 system-ui;overflow-wrap:anywhere;padding:4px 0;border-bottom:1px solid #41606870}.signalBuildPanel .signalBuildReason{color:#ffcbb6;margin:4px 0;padding:5px 0}.signalBuildPanel .btn{margin:0;min-height:44px;flex:none;align-self:center}.signalBuildScroll:focus-visible{outline:2px solid #aef6df;outline-offset:-2px}@media(max-height:360px){.signalBuildPanel{gap:3px;padding:8px}.signalBuildPanel h2{font-size:18px}.signalBuildWhere{margin:0 0 2px}}
+
+.signalBuildViews{display:flex;justify-content:center;gap:6px;flex:none}.signalBuildViews button{min-height:44px;min-width:96px;max-width:50%;padding:5px 11px;border-radius:8px;border:1px solid #547080;background:#1b2e3a;color:#d6e6e8;font:700 13px system-ui;touch-action:manipulation}.signalBuildViews button[aria-pressed=true]{background:#24524f;color:#ebfffa;border:2px solid #a0f0dc}.signalBuildViews button:focus-visible{outline:2px solid #ffe09a;outline-offset:1px}.signalBuildScroll .signalLossLog{margin-top:0}.signalBuildScroll .signalLossLog li{padding:4px 7px}.signalLossHead{display:grid;grid-template-columns:3.3em 1fr;align-items:start;gap:5px}.signalLossHead time{font:700 11px/1.45 monospace;color:#bdd3dc;font-variant-numeric:tabular-nums}.signalLossHead strong{overflow-wrap:anywhere}.signalBuildScroll .signalLossLog .signalLossExplain{border:0;padding:0;margin:0 0 5px;color:#bcd1d7;font-size:11px}.signalBuildScroll .signalLossLog .signalLossFatal{border-inline-start:3px solid #ffad90}.signalBuildScroll .signalLossLog .signalLossRescue{border-inline-start:3px double #a3e6dc}.signalLossLog li small{font-weight:700}.signalBuildScroll .signalLossLog .signalLossRescue small{color:#b8f4e3}.signalBuildScroll .signalLossLog [hidden], .signalBuildScroll .signalLossLog[hidden]{display:none!important}.signalBuildScroll .signalLossLog h3{margin:0 0 3px}
+@media(orientation:landscape) and (max-height:331px){#signalBuildLog .signalBuildPanel header>.signalKicker{display:none}#signalBuildLog .signalBuildPanel{gap:2px}#signalBuildLog .signalBuildScroll{padding:3px 6px 5px}}
 body:has(#forge.on)>:is(#toasts,.v14rw){visibility:hidden}#forge.on{justify-content:safe center;overflow:hidden}#forge.forgeConfirming .v12mini{display:none}#forge #signalForgeTitle{color:#efc995;margin:0 0 4px;font-size:clamp(18px,6vw,27px)}#forge #forgeScrap{margin:0 0 5px;font:700 12px system-ui;letter-spacing:.06em;color:#cadae0!important}
 #forgeBody{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:left;scrollbar-width:thin;box-sizing:border-box;padding:0 3px}#forgeBack{flex:none;min-height:44px;padding:6px 14px;font-size:12px;margin:5px 0 0}
 .signalForgeConfirm{padding:8px;border:1px solid #d7ad71;background:#2c211bf7;border-radius:8px}.signalForgeConfirm p{margin:0 0 4px;font:700 13px/1.32 system-ui;color:#ffeecc}.signalForgeConfirm>div{display:flex;gap:5px}.signalForgeConfirm .btn,.signalForgeRow .btn{margin:0;min-height:42px;padding:5px 8px;flex:none;font-size:11px}.signalForgeStatus{color:#f4cf9b;font:700 12px system-ui;margin:4px 0}.signalForgeStatus:empty{display:none}.signalForgeGroup{border:1px solid #5475777a;border-radius:8px;padding:6px;margin:4px 0;background:#111f28}.signalForgeGroup h3{font:800 13px monospace;color:#ead4a7;margin:1px 0 3px;letter-spacing:.07em}.signalForgeGroup p{font:12px/1.3 system-ui;color:#c6d3d4;margin:3px 0 6px}.signalForgeRow{display:flex;align-items:center;gap:4px;padding:3px;border-top:1px solid #395057}.signalForgeItem{flex:1;min-width:0;overflow-wrap:anywhere}.signalForgeItem b,.signalForgeItem small{display:block;color:#e4eeed;font:750 13px/1.2 system-ui}.signalForgeItem small{color:#b8c6ce;font-weight:400;font-size:11px}.signalForgeRow button:disabled{opacity:.55}
@@ -508,6 +524,7 @@ body:has(#signalCampLightBook.on)>:is(#mute,#toasts,.v14rw){visibility:hidden}
 <div id="settings" class="screen"><p class="signalKicker">FÄLTRADIO / VISNING</p><h2>INSTÄLLNINGAR</h2>
  <section id="signalEffectCard"><h3>Effekter i strid</h3><p>Lugnare effekter minskar blixtar, skakningar och inzoomningar. Träffar och varningar syns fortfarande.</p><button class="btn" id="signalEffects" type="button" aria-pressed="false">LUGNARE EFFEKTER</button></section>
  <section id="signalAimCard"><h3>Sikte i spelvärlden</h3><p>Visas när du siktar manuellt. Ett kryss betyder att något står i vägen nära dig.</p><button class="btn" id="signalAimToggle" aria-pressed="true">SIKTE: PÅ</button></section>
+ <section id="signalGuardPracticeCard"><h3>Träna skölden</h3><p>Öva riktning steg för steg, utan tidspress. Dina framsteg i en riktig runda påverkas inte.</p><button type="button" id="signalGuardPracticeOpen" class="btn">ÖPPNA SKÖLDÖVNING</button></section>
  <p class="signalKicker signalResetLabel">SPARAT SPEL</p>
  <div style="font-size:12px;opacity:.8;margin-bottom:6px;max-width:430px">Här kan du nollställa dina framsteg i spelet och börja om från början. Inget annat påverkas: inte webbläsaren, historiken eller något utanför spelet.</div>
  <button class="btn" id="resetProgBtn">NOLLSTÄLL FRAMSTEG</button>
@@ -771,7 +788,8 @@ function clearGameInputs(){
 }
 function loseInputFocus(){clearGameInputs();if(mode==='run'&&!paused)setPause(true);ambientSync(true,true)}
 function signalCanGuard(){return P.blockT>0&&P.guard>0&&!P.guardLock}
-function blocksFrom(x,y){if(!signalCanGuard())return false;let d=Math.atan2(y-P.y,x-P.x)-P.aim;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;return Math.abs(d)<1.25}
+function signalGuardArc(aim,impact){let d=impact-aim;if(!Number.isFinite(d))return false;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;return Math.abs(d)<1.25}
+function blocksFrom(x,y){return signalCanGuard()&&signalGuardArc(P.aim,Math.atan2(y-P.y,x-P.x))}
 /* ============ POOLS ============ */
 function makePool(n,factory){const arr=[];for(let i=0;i<n;i++){const o=factory();o._dead=true;arr.push(o)}return{arr,take(){for(const o of arr)if(o._dead){o._dead=false;return o}return null},each(fn){for(const o of arr)if(!o._dead)fn(o)},kill(o){o._dead=true}}}
 /* blood particles */
@@ -1079,7 +1097,7 @@ function barrelBoom(o){o._dead=true;const R=110*ST.aoe;
  splat(o.x,o.y,0,4);decal(o.x,o.y,16,'#2a2018');
  cam.shake=Math.max(cam.shake,10);noiseBurst(.3,.22,500);
  enemies.each(e=>{const rr=e.r+R;if(dist2(o,e)<rr*rr)hurtEnemy(e,40+ST.dmg,true,'lob')});
- if(dist2(o,P)<(R+P.r)*(R+P.r)&&P.iframes<=0){signalMarkDamage(o.x,o.y);P.hp-=8;redFlash=.3;P.iframes=.5;if(P.hp<=0)die('barrel')}
+ if(dist2(o,P)<(R+P.r)*(R+P.r)&&P.iframes<=0){signalMarkDamage(o.x,o.y);signalLossLog.note(P.hp,P.hp-=8,'barrel');redFlash=.3;P.iframes=.5;if(P.hp<=0)die('barrel')}
  /* chain other barrels */
  wobjs.each(b=>{if(!b._dead&&b.kind==='barrel'&&dist2(o,b)<R*R&&!barrelChain.some(e=>e.o===b))barrelChain.push({o:b,t:.12})})}
 function hitWobj(o,dmg,ang,direct=false){if(o._dead||o.kind==='grass'||!(dmg>0))return;
@@ -1344,7 +1362,7 @@ function signalTwinFire(wid,w,ang,m,dmgM){
 }
 function weaponCooldown(wid,w,m){const rate=w.manual?Math.max(.25,ST.fireRate/baseStats.fireRate):1;return w.cd*ST.cd/((1+.12*m.mag)*rate)*Math.pow(.94,wl(wid)-1)}
 function fireWeapon(wid,tx,ty){
- const w=WEAPONS[wid];if((wcd[wid]||0)>0)return;
+ const w=WEAPONS[wid];if(w.kind==='prismRelay'||(wcd[wid]||0)>0)return;
  const m=WM(wid),elem=m.elem;
  wcd[wid]=weaponCooldown(wid,w,m);
  const ang=Math.atan2(ty-P.y,tx-P.x);signalMuzzle(wid,w,ang,m);
@@ -1821,7 +1839,7 @@ function update(dt){
  /* Rebuild before dash and orbit checks, including enemies spawned this step. */
  hashClear();enemies.each(e=>hashAdd(e));wobjs.each(o=>{if(o.kind!=='grass')hashAdd(o)});
  if(runMapId==='e')signalVent.prepare();
- if(runMapId==='m4')signalMireValve.tick();
+ if(runMapId==='m4'){signalMireValve.tick();signalReeds.seed();}
  /* player move */
  let mx=0,my=0;const px0=P.x,py0=P.y;
  if(stickL.active){mx=stickL.dx;my=stickL.dy}
@@ -1834,18 +1852,19 @@ function update(dt){
   if(!ST.dashOk){if(!P._dashHint){P._dashHint=true;toast('DASH ÄR LÅST','lås upp "Rörelse: Dash" i skill tree')}}
   else if(P.dashCd<=0){if(window.v6Punch)v6Punch(.05);P.dashCd=1.6;P.dashT=.16;P.dashSeq=++dashSeq;
    P.dashDx=dd?dd.x:(P.moving?mx:Math.cos(P.aim));P.dashDy=dd?dd.y:(P.moving?my:Math.sin(P.aim));
-   P.iframes=Math.max(P.iframes,.3);signalRelayBuild.dash();signalAfterline.begin();burst(P.x,P.y,'#9fd4ff',10,120,true);SFX.sword();
+   P.iframes=Math.max(P.iframes,.3);signalTurnstep.begin();signalRelayBuild.dash();signalAfterline.begin();burst(P.x,P.y,'#9fd4ff',10,120,true);SFX.sword();
    if(ST.dashNova){const a=aoes.take();if(a){a.x=P.x;a.y=P.y;a.r=20;a.maxR=110*ST.aoe;a.life=.35;a.dmg=ST.dmg*2;a.kind='aura';a.ang=0;a.hit=null;a.wkind='aura'}}}}
  const dashStep=P.dashT>0;
  if(dashStep){const step=Math.min(dt,P.dashT);P.dashT=Math.max(0,P.dashT-dt);P.x+=P.dashDx*560*step;P.y+=P.dashDy*560*step;P.vx=P.dashDx*P.speed;P.vy=P.dashDy*P.speed;}
- else{const acc=1-Math.exp(-(ST.accel||4)*(mm>.1?1:1.65)*dt);
+ else{const acc=1-Math.exp(-(ST.accel||4)*(mm>.1?1:1.65)*dt*signalTurnstep.accel(mx,my,mm));
   const stride=P.speed*ST.speed*ADR*signalSidewind.mult()*(runMapId==='m4'?signalMireValve.stride(P):1);P.vx+=(mx*stride-P.vx)*acc;P.vy+=(my*stride-P.vy)*acc;
   P.x+=P.vx*dt;P.y+=P.vy*dt}
  const dashHook=dashStep?(signalAfterline.recording()?signalAfterline.step:ST.dashDmg?signalDashSweep:null):null;
  const dashHit=dashStep&&runMapId==='e'&&signalVent.near(P)?(x,y,nx,ny)=>{signalVent.cross(x,y,nx,ny);dashHook?.(x,y,nx,ny)}:dashHook;
  if(solidWorld)solidWorld.move(P,px0,py0,P.r*.8,dashHit);else if(dashHit)dashHit(px0,py0,P.x,P.y);
  P.x=clamp(P.x,P.r,WORLD.w-P.r);P.y=clamp(P.y,P.r,WORLD.h-P.r);
- if(dashStep){signalCombatMotion.dash(px0,py0);if(P.dashT<=0)signalAfterline.finish();}else signalSidewind.track(px0,py0);
+ if(runMapId==='m4')signalReeds.cross(P,px0,py0,dashStep);
+ if(dashStep){signalCombatMotion.dash(px0,py0);if(P.dashT<=0){signalAfterline.finish();signalTurnstep.finish();}}else signalSidewind.track(px0,py0);
  if(P.moving){P.walk+=dt*10;if(Math.random()<dt*8){const p=parts.take();if(p){p.x=P.x+rnd(-4,4);p.y=P.y+10;p.vx=rnd(-8,8);p.vy=rnd(-18,-6);p.life=rnd(.2,.4);p.size=rnd(1,2.5);p.col='rgba(160,150,140,.5)';p.grav=0;p.glow=false}}}
  /* aim */
  const rightForce=stickR.active?Math.hypot(stickR.dx,stickR.dy):0;
@@ -1872,7 +1891,7 @@ function update(dt){
   if(CURW){const inf=WEAPONS[CURW].kind==='melee';
    if(inf||magLeft(CURW)>0){const id=CURW, before=wcd[id]||0, ammo=MAG[id],extra=signalSpare.loaded(id);
     fireWeapon(id,P.x+Math.cos(P.aim)*100,P.y+Math.sin(P.aim)*100);
-    if(inf?before<=0&&(wcd[id]||0)>0:MAG[id]<ammo){if(extra)signalSpare.spent(id);HERO.fire(id)}}
+    if(inf?before<=0&&(wcd[id]||0)>0:MAG[id]<ammo){if(extra)signalSpare.spent(id);signalPrismRelay.observe(id,P.aim);HERO.fire(id)}}
    else{const next=ownedWeapons.find(id=>WEAPONS[id].manual&&(WEAPONS[id].kind==='melee'||magLeft(id)>0));
     if(next){CURW=next;beep(600,.05,'square',.05)}
     else{reloadT=reloadSpan=signalRelayBuild.reload(1.8);signalSpare.begin(CURW);beep(300,.2,'square',.06,150);ftext(P.x,P.y-24,'LADDAR OM…','#9fd4ff',14)}}}}
@@ -1902,8 +1921,8 @@ function update(dt){
    const side=b.kind==='sideCarbine'?signalSidegun.classify(b,e):null;
    const base=signalPlateBrute.deflect(e,b,damage*(side==='flank'?1.55:1)),lens=b.signalDirect&&e._dockVolley?.phase==='rest'?signalHarborBoss.lens(e,b.x,b.y,b.vx,b.vy,base):0;
    if(b.kind==='crossResonator')signalCross.arm(b,e);
-   hurtEnemy(e,base+lens,crit,b.wkind||b.kind,Math.atan2(b.vy,b.vx));
-   if(side)signalSidegun.settle(b,e,side);
+   const before=side==='flank'?e.hp:0;hurtEnemy(e,base+lens,crit,b.wkind||b.kind,Math.atan2(b.vy,b.vx));
+   if(side)signalSidegun.settle(b,e,side,e.hp<before);
    if(b.kind==='ice')e.frozen=Math.max(e.frozen,1.2);
    if(ST.synStorm&&e.frozen>0&&Math.random()<.35)chainLightning(e,2,b.dmg*.6);
    if(b.elem==='fire')e.burn=Math.max(e.burn,2.5+(b.elemPow||0));
@@ -1966,7 +1985,7 @@ function update(dt){
   else if(e.burst>0){const slice=Math.min(dt,e.burst),bs=signalChargeSpeed(e);e.burst=Math.max(0,e.burst-dt);
    e.x+=e.bx*e.spd*bs*slowMul*slice;e.y+=e.by*e.spd*bs*slowMul*slice;
    if(Math.random()<dt*20)burst(e.x,e.y,e.col,2,60)}
-  else if(!e._dockVolley&&!e._triad&&!(e.type==='piloten'&&(e._pilotBraced||gameT<e._pilotRest))){
+  else if(!e._dockVolley&&!e._triad&&!e._returnVolley&&!(e.type==='piloten'&&(e._pilotBraced||gameT<e._pilotRest))){
    if(!ranged&&e.atkCd>0)e.atkCd-=dt;
    if(e.atkCd<=0&&((e.type==='runner'&&d<230)||(e.type==='brute'&&d<330)||(e.type==='varg'&&d<270))){e.tele=.5;e.chargeA=a;e.atkCd=e.type==='brute'?3:e.type==='varg'?2.8:2.4}
    if(!(ranged&&(d<260||e._castT>0))){
@@ -1988,7 +2007,7 @@ function update(dt){
    if(d2<.0001){const sign=o.kind||e._shotKey<o._shotKey?1:-1;sepX+=sign*22;continue}
    const d=Math.sqrt(d2),force=Math.min(32,(rr-d)*3.5)/d;sepX+=(e.x-o.x)*force;sepY+=(e.y-o.y)*force;
   }
-  const sepSize=Math.hypot(sepX,sepY),sepMul=(e._dockVolley||e._triad||e.type==='piloten'&&(e._pilotBraced||gameT<e._pilotRest))?0:sepSize>75?75/sepSize:1;
+  const sepSize=Math.hypot(sepX,sepY),sepMul=(e._dockVolley||e._triad||e._returnVolley||e.type==='piloten'&&(e._pilotBraced||gameT<e._pilotRest))?0:sepSize>75?75/sepSize:1;
   e.x=clamp(e.x+sepX*sepMul*dt,e.r,WORLD.w-e.r);e.y=clamp(e.y+sepY*sepMul*dt,e.r,WORLD.h-e.r);
   // Resolve fast charge movement before a possible contact hit, not after it.
   if(charging){
@@ -1997,6 +2016,7 @@ function update(dt){
    }if(e.burst<=0)e._railMode=0;}
    solidWorld?.move(e,oldX,oldY,e.r*.8);
   }
+  if(runMapId==='m4')signalReeds.cross(e,oldX,oldY,false);
   /* ranged attack */
   if(ranged&&e._chant?.kind!=='wind')signalCaster.step(e,dt);
   /* touch damage */
@@ -2007,12 +2027,12 @@ function update(dt){
     if(ST.timeThief){enemies.each(o=>o.frozen=Math.max(o.frozen,1))}
    }else{
     const red=Math.max(1,e.dmg-ST.armor);
-    if(Math.random()>=ST.dodge){signalMarkDamage(e.x,e.y);P.hp-=red;redFlash=.4;hitCombo();SFX.hurt();cam.shake=Math.max(cam.shake,6);spawnBlood(P.x,P.y,a,1,8,'#b3202a');
+    if(Math.random()>=ST.dodge){signalMarkDamage(e.x,e.y);signalLossLog.note(P.hp,P.hp-=red,'contact',e.king?'kung':e.type);redFlash=.4;hitCombo();SFX.hurt();cam.shake=Math.max(cam.shake,6);spawnBlood(P.x,P.y,a,1,8,'#b3202a');
      if(e.type==='vampyr'){e.hp=Math.min(e.maxhp,e.hp+15);burst(e.x,e.y,'#b3202a',4,80)}}
     P.iframes=.6;
-    if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard();burst(P.x,P.y,'#5ad0ff',20,240,true)}else die('contact',e.king?'kung':e.type)}}}});
+    if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;signalLossLog.rescue();P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard();burst(P.x,P.y,'#5ad0ff',20,240,true)}else die('contact',e.king?'kung':e.type)}}}});
  if(P.dead)return;
- signalClangScreen.step();
+ signalClangScreen.step();signalPrismRelay.sync();
  /* enemy bullets */
  ebullets.each(b=>{if(P.dead)return;const x=b.x,y=b.y,tick=Math.min(dt,b.life),dx=b.vx*tick,dy=b.vy*tick;
   const wall=firstWorldHit(x,y,dx,dy,b.r),t=P.iframes<=0?impactCircle(x,y,dx,dy,P.x,P.y,b.r+P.r):-1;
@@ -2020,8 +2040,8 @@ function update(dt){
   if(t>=0){b.x=x+dx*t;b.y=y+dy*t;b._dead=true;
    const a=Math.atan2(b.vy,b.vx),fx=P.x-Math.cos(a)*P.r,fy=P.y-Math.sin(a)*P.r;
    if(blocksFrom(fx,fy)){signalShieldEcho.reflect(b);signalBuildLog.block();signalCombatMotion.guard(fx,fy,'shot');P.guard=Math.max(0,P.guard-.08);if(P.guard===0){P.guardLock=true;P.blockT=0}signalRelayBuild.shot();signalImpact(fx,fy,b.vx,b.vy,'#ffe4a0',8)}
-   else{signalMarkDamage(fx,fy);P.hp-=Math.max(1,b.dmg-ST.armor);redFlash=.4;hitCombo();SFX.hurt();P.iframes=.5;signalImpact(fx,fy,b.vx,b.vy,'#e45261',5);
-    if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}else die('projectile',b.signalSource)}}
+   else{const cause=b.signalStyle==='recall'?'returpuls':'projectile';signalMarkDamage(fx,fy);signalLossLog.note(P.hp,P.hp-=Math.max(1,b.dmg-ST.armor),cause,b.signalSource);redFlash=.4;hitCombo();SFX.hurt();P.iframes=.5;signalImpact(fx,fy,b.vx,b.vy,'#e45261',5);
+    if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;signalLossLog.rescue();P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}else die(cause,b.signalSource)}}
    return
   }
   if(!dashStep)signalSidewind.graze(b,x,y,dx,dy,px0,py0,dt);
@@ -2106,12 +2126,13 @@ function draw(){
   if(d.zk==='puddle'){ctx.fillStyle='#7faab619';ctx.beginPath();ctx.ellipse(d.x,d.y,d.w,d.h*.27,-.12,0,7);ctx.fill();ctx.strokeStyle='#97c8d530';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(d.x-d.w*.68,d.y-1);ctx.quadraticCurveTo(d.x-d.w*.38,d.y-4,d.x+d.w*.1,d.y-3);ctx.stroke()}
   else if(d.zk==='bloom'){ctx.fillStyle='#da9fbf6b';ctx.beginPath();ctx.arc(d.x,d.y,1.6,0,7);ctx.fill()}
  });
- if(runMapId==='m4'){V17.drawGround();signalMireValve.draw();signalEchoLure.draw();}
+ if(runMapId==='m4'){V17.drawGround();signalMireValve.draw();signalReeds.draw();signalEchoLure.draw();}
  signalPlaceMarks.draw();signalSceneLamps();
  if(window.sol12Base)sol12Base();
  /* world objects */
  wobjs.each(o=>{
   if(!vis(o.x,o.y,40))return;
+  if(o.kind==='grass'&&runMapId==='m4')return;
   if(o.kind==='grass'&&signalProps.colors()){if(runMapId==='m3'){ctx.fillStyle='#747f6b55';ctx.fillRect(o.x-3,o.y,6,1.2)}return}
   if(o.kind==='grass'){ctx.strokeStyle='rgba(90,140,80,.7)';ctx.lineWidth=2;
    const bend=o.sway*14*Math.sin(P.aim)+Math.sin(gameT*2+o.ph)*3+o.sway*10;
@@ -2140,7 +2161,7 @@ function draw(){
    else{ctx.fillStyle=c.col;ctx.beginPath();ctx.arc(0,0,10*c.sc,0,7);ctx.fill()}}
   ctx.restore()});ctx.globalAlpha=1;
  /* Ground shadows never darken pickups or other actors. */
- signalFieldStory.paintWorld();signalCityBreaker.draw();signalDockCover.draw();signalVent.draw();signalDebrisField.draw();signalSirenThread.draw();signalVampyrRift.draw();signalFieldWeave.draw();signalHazardCues();signalSprungFuse.drawAll();signalClangScreen.draw();signalHarborBoss.draw();signalTriad.draw();signalSledge.draw(false);HERO.trackMarks();signalActorShadows();signalRelayBuild.drawStep();signalAfterline.draw();signalReturnDisc.draw();signalLeadLink.draw();
+ signalFieldStory.paintWorld();signalCityBreaker.draw();signalDockCover.draw();signalVent.draw();signalDebrisField.draw();signalSirenThread.draw();signalBossReturn.draw();signalVampyrRift.draw();signalFieldWeave.draw();signalPrismRelay.draw();signalHazardCues();signalSprungFuse.drawAll();signalClangScreen.draw();signalHarborBoss.draw();signalTriad.draw();signalSledge.draw(false);HERO.trackMarks();signalActorShadows();signalRelayBuild.drawStep();signalAfterline.draw();signalReturnDisc.draw();signalLeadLink.draw();
  /* Loot communicates by outline as well as color. */
  xpOrbs.each(drawSignalOrb);pickups.each(drawSignalLoot);
  /* enemies */
@@ -2195,7 +2216,7 @@ function draw(){
  /* player */
  signalCombatMotion.drawTrail();
  if(!P.dead){
-  signalDrawRushMark();signalSidewind.draw();
+  signalDrawRushMark();signalSidewind.draw();signalTurnstep.draw();
   ctx.save();ctx.translate(P.x,P.y);ctx.rotate(HERO.aim());
   HERO.draw(ctx);
   /* block shield */
@@ -2247,7 +2268,7 @@ function draw(){
  if(zoneFade>0){ctx.fillStyle='rgba(0,0,0,'+(zoneFade*.8)+')';ctx.fillRect(0,0,W,H)}
  if(gambleT>0){ctx.fillStyle='rgba(255,59,59,.08)';ctx.fillRect(0,0,W,H)}
  if(bloodmoonT>0){ctx.fillStyle='rgba(180,20,30,.07)';ctx.fillRect(0,0,W,H)}
- v6DrawHud();signalVent.front();signalSidegun.front();signalMireValve.front();signalSirenThread.front();
+ v6DrawHud();signalTurnstep.front();signalVent.front();signalSidegun.front();signalMireValve.front();signalSirenThread.front();signalBossReturn.front();signalPrismRelay.front();
  /* Keep the bottom row separate from the idle thumb labels and knobs. */
  if((mode==='run'||mode==='dying')&&ownedWeapons.length){
   drawSignalWeaponBay();signalSidewind.hud();
@@ -2275,9 +2296,9 @@ function drawSignalWeaponBay(){
   if(bw<=27&&wl(wid)>1){ctx.fillStyle='#182232e8';ctx.fillRect(wx+bw-10,y+1,9,8);ctx.font='bold 7px monospace';ctx.textAlign='right';ctx.fillStyle='#ffe094';ctx.fillText('L'+wl(wid),wx+bw-1.5,y+7.5);ctx.textAlign='center';}
   if(!w.manual){const left=clamp((wcd[wid]||0)/Math.max(.01,w.cd*ST.cd),0,1);if(left>0){ctx.fillStyle='#31596b';ctx.fillRect(wx+1,y+bw-2,(bw-2)*(1-left),1)}}
   ctx.font='bold '+font+'px monospace';ctx.fillStyle=signalSpare.loaded(wid)?'#c5ffae':on?'#ffea96':w.manual?'#cce8f7':'#9fdcf2';
-  ctx.fillText(w.manual?(w.kind==='melee'?'–':String(magLeft(wid))):wid==='returskiva'?signalReturnDisc.label():wid==='ledlina'?signalLeadLink.label(bw<27):wid==='faltvav'?signalFieldWeave.label(bw<27):'AUTO',wx+bw/2,y+bw-3);
+  ctx.fillText(w.manual?(w.kind==='melee'?'–':String(magLeft(wid))):wid==='returskiva'?signalReturnDisc.label():wid==='ledlina'?signalLeadLink.label(bw<27):wid==='faltvav'?signalFieldWeave.label(bw<27):wid==='vaxelprisma'?signalPrismRelay.label(bw<27):'AUTO',wx+bw/2,y+bw-3);
   if(signalSpare.loaded(wid))signalSpare.bay(wx,y,bw);
-  if(wid==='sidled')signalSidegun.bay(wx,y,bw);
+  if(wid==='sidled')signalSidegun.bay(wx,y,bw);if(wid==='vaxelprisma')signalPrismRelay.bay(wx,y,bw);
  }
  ctx.restore();
 }
@@ -2737,7 +2758,7 @@ let signalRunClass=false,signalMapCineTick=()=>{};
 function loop(now){
  const realDt=Math.max(0,(now-last)/1000),dt=Math.min(.033,realDt);last=now;if(document.hidden){requestAnimationFrame(loop);return}
  const inRun=mode==='run'||mode==='dying';if(inRun!==signalRunClass){signalRunClass=inRun;document.body.classList.toggle('signalInRun',inRun)}
- signalMapCineTick();const campBlocked=signalCampNav.update(),held=signalHeldWorld;signalFieldStory.sync();signalCityBreaker.sync();signalMireValve.sync();
+ signalMapCineTick();const campBlocked=signalCampNav.update(),held=signalHeldWorld;signalFieldStory.sync();signalCityBreaker.sync();signalMireValve.sync();signalTurnstep.show();
  signalPixelTick(realDt,(mode==='run'&&!paused&&!P.dead)||(mode==='camp'&&!paused&&!campBlocked));
  if(mode==='camp'){
   fieldGuide.tick();
@@ -2917,7 +2938,7 @@ pickType=function(){const t=gameT,q=Math.random();
  return _pickType()};
 const AFFIX=['SNABB','SKÖLD','EXPLOSIV','REGEN','GIGANT'];
 function v6Spawn(e,boss){if(boss){v6Slow(.4,.6);v6Flash('255,60,80',.4);v6Punch(.05)}
- e.aff=null;e.slamCd=rnd(3,5);e.slam=0;e.healCd=rnd(2,4);e._chant=null;e._fuse=null;e.pCd=boss?3:99;e.pPat=0;e.kk=0;e._railMode=0;e._railRest=0;e._pilotBraced=false;e._pilotRest=-1;e._dockVolley=e._triad=null;
+ e.aff=null;e.slamCd=rnd(3,5);e.slam=0;e.healCd=rnd(2,4);e._chant=null;e._fuse=null;e.pCd=boss?3:99;e.pPat=0;e.kk=0;e._railMode=0;e._railRest=0;e._pilotBraced=false;e._pilotRest=-1;e._dockVolley=e._triad=e._returnVolley=null;
  if(e.elite&&!boss){const a=AFFIX[ri(0,AFFIX.length-1)];e.aff=a;
   if(a==='SNABB')e.spd*=1.45;else if(a==='SKÖLD'){e.hp=e.maxhp=e.maxhp*1.8}else if(a==='GIGANT'){e.r*=1.35;e.hp=e.maxhp=e.maxhp*2;e.scale*=1.3;e.dmg*=1.3}}
  if(e.type==='spindel'&&!V6.packing){V6.packing=true;for(let i=0;i<4;i++){const o=spawnEnemy('spindel');if(o){o.x=clamp(e.x+rnd(-34,34),20,WORLD.w-20);o.y=clamp(e.y+rnd(-34,34),20,WORLD.h-20)}}V6.packing=false}}
@@ -2925,8 +2946,8 @@ function v6Spawn(e,boss){if(boss){v6Slow(.4,.6);v6Flash('255,60,80',.4);v6Punch(
 const CODEX_LORE={shambler:'Vandrar än. Minns inte varför.',runner:'Springer mot ljud. Alla ljud.',brute:'Hade en gång ett namn. Det vägde för mycket.',spitter:'Spottar det de inte kan svälja.',skelett:'Signalens första offer. Fortfarande artiga.',fladdermus:'Signalens ögon. De ser dig före du ser dem.',varg:'Följer blodspåret, inte dig.',vampyr:'Väntar i mörkret, tar din kraft vid beröring. Gå eller dasha över sprickan för att stänga den. Efter landning står den still ett ögonblick.',drottning:'Sirenen bygger en armé av kroppar som glömt sina namn. När hon faller tvekar upp till tre närbelägna vandrande som hon själv kallat. Skydd bryter tråden.',gast:'Ett drag som aldrig spelades klart.',spindel:'Kommer aldrig ensamma. Kommer aldrig tysta.',sprangare:'Låser positionen när du kommer nära. Gå ur den markerade cirkeln eller ta skydd. Skott som fäller den frigör pulsen direkt.',shaman:'Samlar en sång för upp till tre sårade fiender. Skydd kan bryta trådarna, frost bryter hela sången.',golem:'Betong, ben och en dålig dag.',boss:'Varje zon har en dirigent. Ingen blir kvar.'};
 function v6HurtP(d,x,y,cause){if(P.iframes>0||P.dashT>0||P.dead)return;if(Math.random()<ST.dodge){ftext(P.x,P.y-20,'UNDVEK','#5ad0ff',12);return}
  if(signalCanGuard()){signalCombatMotion.guard(x,y,'pulse');burst(P.x,P.y,'#ffd34d',8,160,true);return}
- signalMarkDamage(x,y);P.hp-=Math.max(1,d-ST.armor*.5);redFlash=.4;P.iframes=.5;hitCombo();SFX.hurt();cam.shake=Math.max(cam.shake,7);vib(25);
- if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}else die(cause)}}
+ signalMarkDamage(x,y);signalLossLog.note(P.hp,P.hp-=Math.max(1,d-ST.armor*.5),cause);redFlash=.4;P.iframes=.5;hitCombo();SFX.hurt();cam.shake=Math.max(cam.shake,7);vib(25);
+ if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;signalLossLog.rescue();P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}else die(cause)}}
 function v6Blast(x,y,R,dmg,src,col,hurtP,cause){
  const o={x,y};V6.depth++;
  if(V6.depth<4)enemies.each(e=>{const rr=e.r+R;if(dist2(o,e)<rr*rr){const crit=Math.random()<ST.crit;hurtEnemy(e,dmg*(crit?ST.critDmg:1),crit,src||'lob',Math.atan2(e.y-y,e.x-x))}});
@@ -3442,7 +3463,8 @@ function v6Update(dt){
    if(e.slam>0)e.slam-=dt}
   if(e._dockVolley){signalHarborBoss.step(e,dt);return}
   if(e._triad){signalTriad.step(e,dt);return}
-  if(e.boss&&e.type!=='piloten'&&e.type!=='tystnaden'&&!e._railMode){e.pCd-=dt;if(e.pCd<=0&&!P.dead){const pat=e.pPat++%3;e.pCd=pat===1?4.2:5.2;if(pat===2&&(signalRailBoss.arm(e)||signalHarborBoss.arm(e)||signalTriad.arm(e)))return;e._animAction=gameT+.24;
+  if(e._returnVolley){signalBossReturn.step(e,dt);return}
+  if(e.boss&&e.type!=='piloten'&&e.type!=='tystnaden'&&!e._railMode){e.pCd-=dt;if(e.pCd<=0&&!P.dead){const pat=e.pPat++%3;e.pCd=pat===1?4.2:5.2;if(pat===2&&(signalRailBoss.arm(e)||signalHarborBoss.arm(e)||signalTriad.arm(e)||signalBossReturn.arm(e)))return;e._animAction=gameT+.24;
    const spd=pat===2?210:170,dmg=Math.max(5,6+gameT/35+zoneIdx*2);
    const n=pat===0?16:pat===1?14:5;
    for(let i=0;i<n;i++){const eb=ebullets.take();if(!eb)break;
@@ -3840,6 +3862,10 @@ WEAPONS.faltvav={name:'Fältväv',auto:true,cd:5.2,dmg:1.65,kind:'fieldWeave',ra
 WCAT.faltvav='auto';WICON.faltvav='FV';WICO.faltvav='fieldWeave';
 GLY.fieldWeave=g=>{gL(g,[[32,10],[12,51],[52,51],[32,10]]);gC(g,32,12,5);gC(g,13,51,5);gC(g,51,51,5)};
 CARDS.push({n:'Fältväv',d:'Gå ut till hörn 2 och sväng sedan till hörn 3. När triangeln sluts pulserar den efter 0,36 s. Högst sex fiender inuti träffas. Skydd stoppar väven.',r:2,f:()=>addWeapon('faltvav'),w:'faltvav',cond:()=>P.level>=5});
+WEAPONS.vaxelprisma={name:'Växelprisma',auto:true,cd:5.4,dmg:.94,kind:'prismRelay',rar:2};
+WCAT.vaxelprisma='auto';WICON.vaxelprisma='VP';WICO.vaxelprisma='prismRelay';
+GLY.prismRelay=g=>{gL(g,[[7,32],[25,32],[37,16],[49,20],[57,13]]);gL(g,[[25,32],[37,48],[49,44],[57,51]]);gL(g,[[37,16],[37,48]]);gC(g,24,32,5)};
+CARDS.push({n:'Växelprisma',d:'Skjut med två olika manuella skjutvapen inom 2,8 s. Det andra skottet skickar två korta prismabanor i siktriktningen. Skydd stoppar dem. En träff per mål.',r:2,w:'vaxelprisma',f:()=>addWeapon('vaxelprisma'),cond:()=>P.level>=4&&signalPrismRelay.kit()});
 WEAPONS.ledlina={name:'Ledlina',auto:true,cd:3.6,dmg:2.55,kind:'leadLink',rar:2};
 WCAT.ledlina='auto';WICON.ledlina='LL';WICO.ledlina='leadLink';
 GLY.leadLink=g=>{gC(g,15,15,8);gC(g,49,49,8);gL(g,[[21,21],[29,32],[36,28],[43,43]]);};
@@ -3894,7 +3920,8 @@ const signalExistingSynergy=(()=>{
   storm:{n:'Statisk urladdning',flag:'synStorm',str:names('blixt','is'),need:ids=>pair(ids,'blixt','is')},
   necro:{n:'Necrokontrakt',flag:'synNecro',str:names('boge'),need:ids=>ids.includes('boge')},
   cryo:{n:'Kryodetonation',flag:'synKryo',str:names('is','granat'),need:ids=>pair(ids,'is','granat')},
-  ring:{n:'Eldring',flag:'synRing',str:names('eld','aura'),need:ids=>pair(ids,'eld','aura')}
+  ring:{n:'Eldring',flag:'synRing',str:names('eld','aura'),need:ids=>pair(ids,'eld','aura')},
+  join:{n:'Korskoppling',flag:'lineJoin',str:names('sidled','ledlina'),need:ids=>pair(ids,'sidled','ledlina')}
  };
  const ready=(key,ids)=>!ST[combos[key].flag]&&combos[key].need(ids);
  function hint(c,choice){
@@ -5241,17 +5268,10 @@ function runReward(r){injectCSS();const o=document.createElement('div');o.classN
 /* spara senaste runnen */
 const _sd=showDeath;
 let killerZone='',runEndCause=null,runEndReason='';
-const KN={shambler:'en Shambler',runner:'en Sprinter',brute:'en Brut',spitter:'en Spottare',vampyr:'en Vampyr',skelett:'ett Skelett',fladdermus:'en Fladdermus',varg:'en Varg',gast:'ett Spöke',drottning:'Sirenen',golem:'en Golem',spindel:'en Spindel',sprangare:'en Sprängare',shaman:'en Schaman',klyvling:'en Klyvling',splittrare:'en Splittrare',boss:'en zonboss',piloten:'Piloten',tystnaden:'Tystnaden',get kung(){return runMapId==='m4'?'Tystnaden':runMapId==='m2'?'Sändarvakten':runMapId==='m3'?'Fyrvaktaren':'Dirigenten'}};
-function signalRunReason(cause,source){
- const target=source&&saveHas(KN,source)?KN[source]:null;
- if(cause==='contact')return target?'Närkontakt med '+target:'Närkontakt med en fiende';
- if(cause==='projectile')return target?'Projektil från '+target:'En fientlig projektil';
- return ({barrel:'En exploderande tunna',meteor:'Ett meteornedslag',resonans:'En resonansvåg',slam:'Golemens markslag',tretakt:'Dirigentens tretakt',sprangare:'En Sprängares explosion',burner:'En Brännares explosion',explosion:'En explosiv fiende'})[cause]||'';
-}
 const _die=die;die=function(cause,source){if(!P.dead){runEndCause=cause||null;runEndReason=signalRunReason(cause,source);killerZone=selectedMapName()}_die(cause)};
 showDeath=function(){const g0=P.gold,s0=P.scrap,k0=kills,t0=gameT,pxp0=Math.floor(score/500)+kills;$('runEndTitle').textContent=runEndCause==='victory'?'SIGNALEN ÄR FRI':runEndCause==='quit'?'RUNDAN AVBRUTEN':'DU DOG';_sd();
  if(runEndReason){const line=document.createElement('div');line.className='signalRunCause';line.textContent='Sista träffen: '+runEndReason;$('deathStats').append(line)}
- save.lastRun12={gold:g0,scrap:s0,kills:k0,t:t0,xp:pxp0,shown:0,buildLog:signalBuildLog.snapshot(runEndReason),...signalAftertone.snapshot()};$('signalBuildFromResult').hidden=false;signalAftertone.result(save.lastRun12);persist();
+ save.lastRun12={gold:g0,scrap:s0,kills:k0,t:t0,xp:pxp0,shown:0,buildLog:signalBuildLog.snapshot(runEndReason),damageLog:signalLossLog.snapshot(),...signalAftertone.snapshot()};$('signalBuildFromResult').hidden=false;signalAftertone.result(save.lastRun12);persist();
  if(runEndCause!=='quit'&&runEndCause!=='victory'&&!save.v6.firstDeath){save.v6.firstDeath=1;persist();const who=runEndReason,zone=killerZone;setTimeout(()=>{if(mode==='death')firstDeathBox(t0,k0,who,zone)},700)}};
 function firstDeathBox(t,k,who,zone){injectCSS();const o=document.createElement('div');o.className='v12card';o.id='v12dead';
  o.innerHTML='<div class="v12box"><h3>DU FÖLL</h3><p style="color:#ffb0a0"><b>VAD HÄNDE:</b> '+(who?'Sista träffen: '+who+'.':'Du föll; sista träffen kunde inte identifieras.')+' '+(zone||'Zonen')+' · '+fmtT(t)+' · '+k+' kills.</p><p><b>VAR ÄR DU:</b> i Zonen utanför lägret. Run:en är slut och du dras tillbaka mot Portalen.</p><p><b>VAD HÄNDER NU:</b> '+(saveIssue?'guld och skrot finns bara i den här fliken just nu.':'guld och skrot har lagts till i sparningen.')+' Gå till Lägret för att reparera hus (skrot), uppgradera dem (guld) och köpa nya vapen. Varje run gör dig starkare.</p><div class="v12row"><button class="btn gold" id="v12ok">FÖRSTÅTT</button></div></div>';
@@ -6528,8 +6548,8 @@ update=function(dt){
   burst(m.x,m.y,'#ff8a3d',16,260,true);decal(m.x,m.y,rnd(14,20),'#2a1410');
   enemies.each(e=>{if(e._dead)return;const d=Math.hypot(e.x-m.x,e.y-m.y);if(d<100)hurtEnemy(e,Math.max(6,50*(1-d/130)),false,'meteor')});
   const pd=Math.hypot(P.x-m.x,P.y-m.y);if(pd<70&&P.iframes<=0){
-   signalMarkDamage(m.x,m.y);P.hp=Math.max(0,P.hp-10);P.iframes=.5;SFX.hurt&&SFX.hurt();
-   if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}
+   signalMarkDamage(m.x,m.y);signalLossLog.note(P.hp,P.hp=Math.max(0,P.hp-10),'meteor');P.iframes=.5;SFX.hurt&&SFX.hurt();
+   if(P.hp<=0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;signalLossLog.rescue();P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}
     else{die('meteor');return}}}}
 };
 /* ritning: turrets + meteorvarning (världsrum, efter befintliga lager) */
@@ -7284,11 +7304,11 @@ const V17=(()=>{
  function objective(text){if(goal.textContent!==text)goal.textContent=text;goal.classList.toggle('on',!!text&&mode==='run')}
  const baseDie=die;die=function(c,source){objective('');baseDie(c,source)};
  const baseMenu=showMenu;showMenu=function(){objective('');baseMenu()};
- function reset(){phase=0;opening=0;wait=0;boxError=false;boxAt=-100;boxPanel.hidden=true;boss=null;attack=0;sequence=0;hum=0;step=0;ringGate=ringAfter=pilotFan=null;fanSpeech.textContent='';for(const s of sites){s.used=false;s.cool=0;s.fx=0}sparks.length=0;arcs.each(a=>a._dead=true);objective('FÖLJ SPÅREN TILL VRAKET');wobjs.each(o=>{if(sites.some(s=>dist2(s,o)<120**2))o._dead=true})}
+ function reset(){phase=0;opening=0;wait=0;boxError=false;boxAt=-100;boxPanel.hidden=true;boss=null;attack=0;sequence=0;hum=0;step=0;ringGate=ringAfter=pilotFan=null;fanSpeech.textContent='';for(const s of sites){s.used=false;s.cool=0;s.fx=0}sparks.length=0;arcs.each(a=>a._dead=true);objective('FÖLJ PILEN TILL VRAKET');wobjs.each(o=>{if(sites.some(s=>dist2(s,o)<120**2))o._dead=true})}
  function pulse(x,y,r,T,dmg,col){const a=arcs.take();if(a){a.x=x;a.y=y;a.r=r;a.t=a.T=T;a.dmg=dmg;a.col=col;a.pattern=col===mint?0:col===pink?1:2}}
  function strike(d,x,y){if(P.dead||P.iframes>0||P.dashT>0||Math.random()<ST.dodge)return;if(signalCanGuard()){signalCombatMotion.guard(x,y,'pulse');burst(P.x,P.y,ice,8,110,true);return}
-  signalMarkDamage(x,y);P.hp=Math.max(0,P.hp-Math.max(1,d-ST.armor*.55));P.iframes=.52;redFlash=.35;hitCombo();SFX.hurt();cam.shake=Math.max(cam.shake,5);
-  if(P.hp===0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}else die('resonans')}
+  signalMarkDamage(x,y);signalLossLog.note(P.hp,P.hp=Math.max(0,P.hp-Math.max(1,d-ST.armor*.55)),'resonans');P.iframes=.52;redFlash=.35;hitCombo();SFX.hurt();cam.shake=Math.max(cam.shake,5);
+  if(P.hp===0){if(ST.secondWind&&!P.usedSW){P.usedSW=true;P.hp=1;signalLossLog.rescue();P.iframes=2;banner('SISTA ANDETAGET!');SFX.wizard()}else die('resonans')}
  }
  const sparks=[];
  const quietFX=matchMedia('(prefers-reduced-motion: reduce)');
@@ -7700,6 +7720,81 @@ const signalTriad=(()=>{
  }
  return{arm,step,draw,status,baton,hud,R,times,rest};
 })();
+/* Kista's ordinary arena boss calls five fixed pulses inward instead of aiming a new spread. */
+const signalBossReturn=(()=>{
+ const wind=.89,rest=.57,radius=210,reach=176,speed=260,r=5;let subject=null;
+ const live=()=>mode==='run'&&runMapId==='m1'&&!paused&&!P.dead;
+ const active=e=>!!(e&&!e._dead&&!e._killing&&e._returnVolley?.key===e._shotKey);
+ runResets.push(()=>{subject=null});
+ function route(s){const h=firstWorldHit(s.x,s.y,s.ux*reach,s.uy*reach,r),len=h?reach*h.t:reach;return{len,hit:!!h,x:s.x+s.ux*len,y:s.y+s.uy*len};}
+ function arm(e){if(!live()||!e.boss||e.king||e.type!=='boss'||e.spawnT>0||e.frozen>0||e.tele>0||e.burst>0||e._returnVolley||active(subject))return false;
+  const d=Math.hypot(P.x-e.x,P.y-e.y);if(d<100||d>189)return false;
+  const a=Math.atan2(P.y-e.y,P.x-e.x),points=[];
+  for(let i=0;i<5;i++){
+   const ang=a+i*Math.PI*2/5,ux=-Math.cos(ang),uy=-Math.sin(ang),x=e.x-ux*radius,y=e.y-uy*radius;
+   if(x<33||x>WORLD.w-33||y<33||y>WORLD.h-33)continue;
+   const s={x,y,ux,uy,i};if(route(s).len>=reach-.01)points.push(s);
+  }
+  if(points.length<3||points[0].i!==0)return false;
+  e._returnVolley={key:e._shotKey,x:e.x,y:e.y,points,t:wind,stage:'wind',dmg:Math.max(5,6+gameT/35+zoneIdx*2),fired:0};subject=e;
+  beep(289,.13,'triangle',.039,194);return true;
+ }
+ function step(e,dt){const a=e._returnVolley;if(!a||!live()||!active(e)||e.frozen>0)return;
+  a.t=Math.max(0,a.t-dt);if(a.t>0)return;
+  if(a.stage==='rest'){e._returnVolley=null;if(subject===e)subject=null;return;}
+  a.stage='rest';a.t=rest;
+  for(const s of a.points){const lane=route(s);if(lane.len<11)continue;const b=ebullets.take();if(!b)break;
+   b.x=s.x;b.y=s.y;b.vx=s.ux*speed;b.vy=s.uy*speed;b.life=reach/speed;b.r=r;b.dmg=a.dmg;b.signalStyle='recall';b.signalSource='boss';a.fired++;
+  }
+  if(a.fired){e._animAction=gameT+.22;beep(203,.115,'triangle',.049,104);}
+ }
+ function palette(a,frozen){
+  if(a.stage!=='wind')return a.fired?['#cae9d1','#233935','#a7d6bb']:['#d4dbe0','#252e36','#aebeca'];
+  if(frozen)return ['#c6eafa','#273845','#a7cbdf'];
+  return a.t<=.23?['#fff0ce','#51372b','#ffe0a2']:['#ffcc9c','#3d2b25','#e9a675'];
+ }
+ function metrics(a,e){const windup=a.stage==='wind',frozen=windup&&e.frozen>0;
+  const fill=windup?clamp(1-a.t/wind,0,1):clamp(a.t/rest,0,1);
+  const [bright,body,soft]=palette(a,frozen);
+  const label=windup?frozen?'RETURPULS · PAUSAD':a.t<=.23?'RETURPULS · SNART':'RETURPULS · INÅT':a.fired?'BOSSEN VILAR':'PULS UTEBLEV';
+  return {windup,frozen,fill,bright,body,soft,label,quiet:signalCalm||signalPref.matches,stages:Math.ceil(fill*4)};
+ }
+ function glyph(kind,q){ctx.beginPath();if(kind==='wind'){ctx.moveTo(-5,-3);ctx.lineTo(-1,0);ctx.lineTo(-5,3);ctx.moveTo(0,-3);ctx.lineTo(4,0);ctx.lineTo(0,3);}
+  else if(kind==='rest'){ctx.moveTo(-2,-4);ctx.lineTo(-2,4);ctx.moveTo(2,-4);ctx.lineTo(2,4);}
+  else{ctx.moveTo(-3,-3);ctx.lineTo(3,3);ctx.moveTo(-3,3);ctx.lineTo(3,-3);}ctx.strokeStyle=q.bright;ctx.stroke();}
+ function draw(){if(!live()||!active(subject))return;const a=subject._returnVolley,q=metrics(a,subject);
+  if(!q.windup)return;
+  for(const s of a.points){const t=route(s);if(!chargePathInView(s.x,s.y,t.x-s.x,t.y-s.y,r+18))continue;
+   ctx.save();ctx.translate(s.x,s.y);ctx.rotate(Math.atan2(s.uy,s.ux));
+   if(t.len>=11){const pad=Math.min(P.r||0,13);ctx.fillStyle='#b0745221';ctx.fillRect(0,-r-pad,t.len,2*(r+pad));ctx.fillStyle=q.body+'98';ctx.fillRect(0,-r,t.len,2*r);
+    ctx.strokeStyle=q.soft;ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.strokeRect(0,-r,t.len,2*r);ctx.setLineDash([]);
+    ctx.save();ctx.beginPath();ctx.rect(0,-r,t.len,2*r);ctx.clip();ctx.strokeStyle=q.bright;ctx.lineWidth=1.35;
+    const offset=q.quiet||q.frozen?0:q.fill*20;
+    for(let i=15+offset;i<t.len+2;i+=31){ctx.beginPath();ctx.moveTo(i-4,-3);ctx.lineTo(i,0);ctx.lineTo(i-4,3);ctx.stroke();}ctx.restore();
+   }
+   ctx.lineWidth=1.45;ctx.fillStyle=q.body;ctx.strokeStyle=q.bright;ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(0,-9);ctx.lineTo(9,0);ctx.lineTo(0,9);ctx.closePath();ctx.fill();ctx.stroke();
+   glyph(t.len>=11?'wind':'stop',q);
+   if(t.hit&&t.len>13){ctx.translate(t.len,0);ctx.fillStyle='#1c2831';ctx.fillRect(-3,-(r+4),6,2*r+8);ctx.strokeStyle=q.bright;ctx.beginPath();ctx.moveTo(0,-(r+4));ctx.lineTo(0,r+4);ctx.stroke();glyph('stop',q);}
+   ctx.restore();
+  }
+ }
+ function plate(a,e){const short=W>H&&H<445;
+  const left=signalSafeLeft+(short&&W>=550?178:8),right=W-signalSafeRight-(short&&W>=550?177:8),z=signalView.zoom,bx=a.x*z+signalView.x,by=a.y*z+signalView.y;
+  if(right-left<155||Math.abs(by-H*.5)>H*.72||Math.abs(bx-W*.5)>W*.68)return null;
+  const q=metrics(a,e),w=148,h=24;return {...q,w,h,x:clamp(bx,left+w*.5,right-w*.5),y:clamp(by+49,short?93:151,H-signalSafeBottom-(short?96:154))};
+ }
+ function front(){if(!live()||!active(subject))return;const a=subject._returnVolley,q=plate(a,subject);if(!q)return;
+  const {x,y,w,h}=q;
+  ctx.save();ctx.translate(x,y);ctx.font='800 9px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=1.1;
+  ctx.fillStyle='#15222bf5';ctx.strokeStyle=q.bright;ctx.beginPath();ctx.roundRect(-w*.5,-h*.5,w,h,4);ctx.fill();ctx.stroke();
+  ctx.translate(-w*.5+12,-3);glyph(q.frozen?'rest':q.windup?'wind':a.fired?'rest':'stop',q);ctx.translate(w*.5-12,0);
+  ctx.fillStyle=q.bright;ctx.fillText(q.label,5,0);
+  for(let i=0;i<4;i++){const xx=-w*.5+7+i*34;ctx.fillStyle=q.body;ctx.fillRect(xx,8,31,2);if(i<q.stages){ctx.fillStyle=i===3&&q.windup?'#fff4d8':q.soft;ctx.fillRect(xx,8,31,2);}}
+  ctx.restore();
+ }
+ function pose(e){const a=e._returnVolley;return a?.stage==='wind'?(signalCalm||signalPref.matches?.64:.18+.8*clamp(1-a.t/wind,0,1)):0;}
+ return{arm,step,draw,front,route,plate,metrics,pose,state:()=>({subject,wind,rest,radius,reach,r})};
+})();
 const signalRailBoss=(()=>{
  function arm(e){
   if(runMapId!=='m2'||!e.king||e.type!=='boss')return false;
@@ -7857,6 +7952,7 @@ const signalHarborBoss=(()=>{
 })();
 const signalHostileLooks={
  fyr:['lantern','#723e2b','#ffcc99','#fff3ce','hostile'],
+ recall:['echo','#674137','#ffc291','#fff3c5','pulse'],
  burst:['dart','#781d36','#ffa280','#ffebd8','hostile'],
  spitter:['pod','#486334','#f4bc70','#f6ffbe','spit'],
  shaman:['pod','#2d6253','#ffc584','#dcffd0','spit'],
@@ -8044,6 +8140,74 @@ coachStart=fieldGuide.begin;
 $('fieldGuideReplay').onclick=fieldGuide.replay;
 
 /* V20: compact aim and damage cues live in world space beside the player. */
+/* Optional untimed drill. It shares the guard's facing rule, not run state. */
+const signalGuardPractice=(()=>{
+ const root=document.createElement('div');root.id='signalGuardPractice';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','signalGPTitle');
+ root.innerHTML=`<article class="gpPanel"><header><div><p>TRÄNINGSPLATS / SKÖLD</p><h2 id="signalGPTitle">Möt pulsen</h2></div><button type="button" class="btn gpClose">STÄNG</button></header>
+ <div class="gpBody"><div class="gpRead"><div class="gpBoard" aria-hidden="true"><span class="gpArc"></span><i></i><strong></strong><b></b><span class="gpImpact"></span></div><p class="gpDirection"></p><p class="gpScore"></p></div>
+ <div class="gpInputs"><p class="gpIntro">I en riktig runda håller du SKÖLD och siktar mot faran.</p><ol class="gpSteps" aria-label="Övningens steg"><li>1 RIKTA</li><li>2 HÖJ</li><li>3 PROVA</li></ol>
+ <div class="gpAxes" role="group" aria-label="Välj riktning"><button type="button" class="btn" data-dir="0">HÖGER</button><button type="button" class="btn" data-dir="1">NED</button><button type="button" class="btn" data-dir="2">VÄNSTER</button><button type="button" class="btn" data-dir="3">UPP</button></div>
+ <div class="gpActions"><button type="button" class="btn gpGuard" aria-pressed="false">HÖJ SKÖLD</button><button type="button" class="btn gpPulse">SLÄPP TESTPULS</button></div><p class="gpResult" role="status" aria-atomic="true"></p></div></div></article>`;
+ const sheet=document.createElement('style');sheet.textContent=`
+ #signalGuardPractice{position:fixed;inset:0;z-index:42;overflow:auto;padding:10px max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:#0a141cf7;color:#e5eced;font:13px/1.35 system-ui,sans-serif;overscroll-behavior:contain}
+ #signalGuardPractice[hidden]{display:none}#signalGuardPractice .gpPanel{max-width:610px;margin:auto;padding:10px 12px;border:1px solid #456068;background:#12232b;border-radius:12px}
+ #signalGuardPractice header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}#signalGuardPractice header p{color:#b7bea1;font:800 9px ui-monospace,monospace;letter-spacing:.08em;margin:0}
+ #signalGuardPractice h2{margin:4px 0 0;color:#ffe3ae;font-size:23px;line-height:1.05;letter-spacing:0}
+ #signalGuardPractice .gpBody{display:grid;gap:9px}#signalGuardPractice .gpRead{display:grid;gap:4px;justify-items:center;padding:6px;border:1px solid #354d55;border-radius:7px;background:#112027}
+ #signalGuardPractice .gpBoard{position:relative;width:94px;height:94px;margin:0 auto 1px;border:1px solid #5d716e;border-radius:50%;background:radial-gradient(circle,#54656019,#10202a 72%);overflow:hidden}
+ #signalGuardPractice .gpBoard:before,#signalGuardPractice .gpBoard:after{content:'';position:absolute;left:50%;top:50%;width:100%;height:1px;background:#496160;transform:translate(-50%,-50%)}#signalGuardPractice .gpBoard:after{transform:translate(-50%,-50%) rotate(90deg)}
+ #signalGuardPractice .gpBoard i{position:absolute;z-index:1;top:50%;left:50%;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:#cedbd8;border:2px solid #e4f9f5}
+ #signalGuardPractice .gpBoard b,#signalGuardPractice .gpBoard strong{position:absolute;z-index:2;top:50%;left:50%;width:14px;height:12px;transform-origin:center;transform:translate(-50%,-50%) rotate(var(--gpIncoming)) translateX(31px) rotate(180deg);background:#ffd79c;clip-path:polygon(5% 10%,95% 50%,5% 90%,25% 50%)}
+ #signalGuardPractice .gpBoard strong{transform:translate(-50%,-50%) rotate(var(--gpFacing)) translateX(16px);background:#c7e7dc}#signalGuardPractice[data-up="1"] .gpBoard strong{height:24px;clip-path:polygon(3% 0,80% 0,95% 50%,80% 100%,3% 100%,25% 50%)}
+ #signalGuardPractice .gpDirection,#signalGuardPractice .gpScore{margin:0;text-align:center}#signalGuardPractice .gpDirection{font:800 12px/1.35 ui-monospace,monospace;color:#f6e0bc}#signalGuardPractice .gpScore{color:#bfcecc;font-size:11px}
+ #signalGuardPractice .gpIntro{color:#cfdbdb;margin:0 0 5px;font-size:12px}
+ #signalGuardPractice .gpSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0 0 6px;gap:4px}
+ #signalGuardPractice .gpSteps li{padding:4px 3px;text-align:center;color:#c3d0ce;border:1px solid #3d575b;border-radius:4px;font:800 9px/1.1 ui-monospace,monospace;white-space:nowrap}
+ #signalGuardPractice .gpSteps [aria-current="step"]{background:#394235;color:#f5e9b8;border-color:#ae9a67;box-shadow:inset 0 -2px #c9b782}
+ #signalGuardPractice .gpArc{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from var(--gpArc),#8edea366 0deg,#8edea32b 142.9deg,transparent 143.24deg);opacity:0}
+ #signalGuardPractice[data-up="1"] .gpArc{opacity:1}
+ #signalGuardPractice .gpImpact{display:none;position:absolute;z-index:4;width:12px;height:12px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+ #signalGuardPractice[data-result="blocked"] .gpImpact{display:block;border:2px solid #f3edbd;border-radius:50%;transform:translate(-50%,-50%) rotate(var(--gpIncoming)) translateX(22px)}
+ #signalGuardPractice:is([data-result="direction"],[data-result="down"]) .gpImpact{display:block;border:2px solid #efbc9d;transform:translate(-50%,-50%) rotate(45deg)}
+ #signalGuardPractice:not([data-quiet="1"])[data-result] .gpImpact{animation:gpBrief .38s ease-out both}
+ @media(prefers-reduced-motion:reduce){#signalGuardPractice .gpImpact{animation:none!important}}
+ @keyframes gpBrief{0%{opacity:.35;scale:.72}48%{opacity:1;scale:1.18}100%{opacity:1;scale:1}}
+ #signalGuardPractice[data-result="blocked"] .gpResult{border-color:#81ab90;background:#24362f;color:#e2ece1}
+ #signalGuardPractice:is([data-result="direction"],[data-result="down"]) .gpResult{border-color:#a8886f;background:#382d29;color:#ffe7cf}
+ #signalGuardPractice button:disabled{opacity:.68;transform:none}
+ #signalGuardPractice .gpAxes,#signalGuardPractice .gpActions{display:grid;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:5px}
+ #signalGuardPractice .btn{margin:0;min-height:44px;padding:5px 7px;font:800 11px/1.1 ui-monospace,monospace;touch-action:manipulation}
+ #signalGuardPractice [aria-pressed="true"]{border-color:#b6ede2;color:#d5f7e8;background:#274743}#signalGuardPractice .gpPulse{color:#ffe4af;border-color:#aa8855;background:#3a3329}
+ #signalGuardPractice .gpResult{margin:7px 0 0;padding:7px 8px;min-height:37px;background:#192c33;border:1px solid #436067;border-radius:5px;line-height:1.25;font-size:12px}
+ #signalGuardPracticeCard{width:min(100%,420px);padding:10px 12px;border:1px solid #425661;background:#15252e;border-radius:9px;margin:8px auto}#signalGuardPracticeCard h3{font-size:14px;margin:0;color:#f5dca9}#signalGuardPracticeCard p{font-size:12px;margin:5px 0;color:#c7d6d8}#signalGuardPracticeOpen{min-height:44px;font-size:11px;margin:0;padding:6px 10px}
+ @media(orientation:landscape){#signalGuardPractice .gpBody{grid-template-columns:minmax(132px,.70fr) minmax(0,1.3fr);align-items:start}#signalGuardPractice .gpAxes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ `;document.head.append(sheet);document.body.append(root);
+ const launch=$('signalGuardPracticeOpen'),settings=$('settings'),pick=sel=>root.querySelector(sel),axes=[...root.querySelectorAll('[data-dir]')],steps=[...root.querySelectorAll('.gpSteps li')],incoming=[2,3,1,0],from=['från höger','nedifrån','från vänster','uppifrån'],towards=['åt höger','nedåt','åt vänster','uppåt'];let aim=0,guard=false,turn=0,total=0,hits=0,done=false,result='';
+ const read=sel=>pick(sel);
+ function render(){const dir=incoming[turn%4];root.dataset.up=guard?'1':'0';root.dataset.aim=String(aim);root.dataset.incoming=String(dir);
+  root.style.setProperty('--gpFacing',aim*90+'deg');root.style.setProperty('--gpIncoming',dir*90+'deg');root.style.setProperty('--gpArc',(aim*90+90-1.25*180/Math.PI)+'deg');
+  root.dataset.quiet=signalCalm||signalPref.matches?'1':'0';if(result)root.dataset.result=result;else delete root.dataset.result;
+  const index=done||guard&&signalGuardArc(aim*Math.PI/2,dir*Math.PI/2)?2:aim===dir?1:0;
+  steps.forEach((el,i)=>{if(i===index)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+  for(const button of axes){button.setAttribute('aria-pressed',String(+button.dataset.dir===aim));button.disabled=done;}
+  read('.gpDirection').textContent='Signal '+from[dir]+' · Du tittar '+towards[aim];read('.gpScore').textContent='Blockerade '+hits+' av '+total+' testpulser';
+  read('.gpGuard').setAttribute('aria-pressed',String(guard));read('.gpGuard').disabled=done;read('.gpGuard').textContent=guard?(done?'SKÖLDEN ÄR UPPE':'SÄNK SKÖLD'):(done?'SKÖLDEN ÄR NERE':'HÖJ SKÖLD');read('.gpPulse').textContent=done?'NÄSTA TESTPULS':'SLÄPP TESTPULS';
+ }
+ function select(dir){if(done)return;aim=dir;render();}
+ function fire(){if(done){done=false;guard=false;result='';turn++;read('.gpResult').textContent='Nästa signal väntar. Sikta och höj skölden.';render();return;}
+  const dir=incoming[turn%4],ok=guard&&signalGuardArc(aim*Math.PI/2,dir*Math.PI/2);total++;if(ok)hits++;done=true;
+  result=ok?'blocked':guard?'direction':'down';read('.gpResult').textContent=ok?'BLOCKERAD. Skölden mötte pulsen.':guard?'FEL RIKTNING. Pulsen kom '+from[dir]+'.':'SKÖLDEN VAR NERE. Höj skölden före pulsen.';render();
+ }
+ function open(){if(mode!=='menu'||!settings.classList.contains('on')||!root.hidden)return false;clearGameInputs();aim=turn=total=hits=0;done=guard=false;result='';
+  settings.inert=true;root.hidden=false;read('.gpResult').textContent='Ingen tidspress. Du avgör när testpulsen kommer.';render();axes[2].focus({preventScroll:true});return true;}
+ function close(){if(root.hidden)return;root.hidden=true;settings.inert=false;clearGameInputs();launch.focus({preventScroll:true});}
+ launch.onclick=open;read('.gpClose').onclick=close;read('.gpPulse').onclick=fire;read('.gpGuard').onclick=()=>{if(!done){guard=!guard;render();}};
+ for(const button of axes)button.onclick=()=>select(+button.dataset.dir);
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}
+  const dir=['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key);if(dir>=0){e.preventDefault();e.stopPropagation();select(dir);axes[dir].focus({preventScroll:true});return;}
+  if(e.key==='Tab'){const all=[...root.querySelectorAll('button:not(:disabled)')],i=all.indexOf(document.activeElement);if(e.shiftKey&&i<=0||!e.shiftKey&&i===all.length-1){e.preventDefault();all[e.shiftKey?all.length-1:0].focus({preventScroll:true});}}
+ });signalPref.addEventListener?.('change',()=>{if(!root.hidden)render();});return{open,close};
+})();
 const manualAimKey='overlev.aimGuide.v1';
 let manualAimOn=true;
 try{manualAimOn=localStorage.getItem(manualAimKey)!=='off'}catch(e){}
@@ -8859,9 +9023,9 @@ const signalEnemyRig=(()=>{
  function render(e){const t=key(e),p=styles[t];if(!p)return false;
   const c=atlas.get(t)||bake(t),family=p[0],clock=e.type==='piloten'||e.type==='tystnaden'?(e._animChargeTime??99):(e.pCd??99);
   const glow=e._animAction>gameT,pose=family==='caster'&&e._castT>0?signalCaster.progress(e):e.boss&&clock<.37?clamp(1-clock/.37,0,1):glow?1:0;
-  const wind=e._rift?(signalCalm||signalPref.matches?.68:clamp(1-e._rift.t/.88,.12,1)):e._dockVolley?.phase==='wind'?signalHarborBoss.windPose(e):e.tele>0?1-e.tele/signalChargeWind(e):e.type==='golem'&&e.slam>0?1-e.slam/.9:t==='sprangare'?1-clamp((Math.hypot(P.x-e.x,P.y-e.y)-(e.r+P.r+8))/54,0,1):t==='drottning'&&e.atkCd<.3?1-e.atkCd/.3:0;
+  const wind=e._rift?(signalCalm||signalPref.matches?.68:clamp(1-e._rift.t/.88,.12,1)):e._dockVolley?.phase==='wind'?signalHarborBoss.windPose(e):e._returnVolley?.stage==='wind'?signalBossReturn.pose(e):e.tele>0?1-e.tele/signalChargeWind(e):e.type==='golem'&&e.slam>0?1-e.slam/.9:t==='sprangare'?1-clamp((Math.hypot(P.x-e.x,P.y-e.y)-(e.r+P.r+8))/54,0,1):t==='drottning'&&e.atkCd<.3?1-e.atkCd/.3:0;
   const step=e._animStep||0,ghost=(t==='fladdermus'||t==='gast'||e.boss)&&!signalCalm?gameT*(t==='fladdermus'?11:4):0;
-  const z=e.frozen>0?FROZEN:e._railMode===3?FALL:e._riftLand?MOVE+1:e._dockVolley?.phase==='rest'&&(signalCalm||signalPref.matches)?0:e.hitT>.055?HIT:pose>0?MOVE+PREP+SPRINT+Math.floor(clamp(pose,0,.999)*CAST):wind>0?MOVE+Math.floor(clamp(wind,0,.999)*PREP):e.burst>0?MOVE+PREP+(Math.floor(step*5)%SPRINT):((Math.floor(step+ghost)%MOVE+MOVE)%MOVE);
+  const z=e.frozen>0?FROZEN:e._railMode===3?FALL:e._riftLand?MOVE+1:(e._dockVolley?.phase==='rest'||e._returnVolley?.stage==='rest')&&(signalCalm||signalPref.matches)?0:e.hitT>.055?HIT:pose>0?MOVE+PREP+SPRINT+Math.floor(clamp(pose,0,.999)*CAST):wind>0?MOVE+Math.floor(clamp(wind,0,.999)*PREP):e.burst>0?MOVE+PREP+(Math.floor(step*5)%SPRINT):((Math.floor(step+ghost)%MOVE+MOVE)%MOVE);
   const rr=e.r/11,sz=size(e,family);
   if(e.frozen<=0&&e.burst>0&&!signalCalm){ctx.globalAlpha=.16;ctx.drawImage(c[z],-sz/2-8*rr,-sz/2,sz,sz);ctx.globalAlpha=1}
   if(t==='gast')ctx.globalAlpha=signalCalm?.86:.73+.13*Math.sin(gameT*4+step);
@@ -9165,8 +9329,8 @@ const signalSidegun=(()=>{
   if(!valid()||e!==mark.e)return 'mark';
   return angleOK(b.sideX,b.sideY,mark,e)?'flank':'same';
  }
- function settle(b,e,kind){
-  if(kind==='flank'){mark=null;receipt={x:e.x,y:e.y-r,at:gameT,x0:b.sideX,y0:b.sideY,bx:b.x,by:b.y};voice='';say('Vinkelträff. Bonusskottet är använt.');beep(536,.105,'triangle',.049,631);return;}
+ function settle(b,e,kind,damaged=false){
+  if(kind==='flank'){mark=null;receipt={x:e.x,y:e.y-r,at:gameT,x0:b.sideX,y0:b.sideY,bx:b.x,by:b.y};const saved=damaged?signalLeadLink.join(e):0;receipt.saved=saved;voice='';say(saved>0?'Vinkelträff. Korskoppling: Ledlinans puls kommer tidigare.':'Vinkelträff. Bonusskottet är använt.');beep(536,.105,'triangle',.049,631);return;}
   if(kind==='mark'&&!e._dead&&!e._killing){mark={e,key:e._shotKey,x:b.sideX,y:b.sideY,end:gameT+seconds};voice='move';say('Målet är märkt. Byt position före nästa träff.');beep(344,.05,'sine',.026,391);}
  }
  function route(e){
@@ -9182,7 +9346,9 @@ const signalSidegun=(()=>{
  }
  function tick(){if(mark&&(!present()||!valid())){mark=null;voice='';if(!receipt)say('');}
   if(receipt&&gameT-receipt.at>.54){receipt=null;if(!mark)say('');}
-  if(mark&&gameT>=mark.end-seconds+.13){const q=status();if(q?.key==='ready'&&voice!=='ready'){voice='ready';say('Ny vinkel. Fri väg till märkt mål.');}}
+  if(mark&&gameT>=mark.end-seconds+.13){const q=status();if(q?.key==='ready'){
+   const joins=signalLeadLink.willReach(q),key=joins?'join':'ready';if(voice!==key){voice=key;say(joins?'Korskoppling redo. Fri vinkel till Ledlinans mål.':'Ny vinkel. Fri väg till märkt mål.');}
+  }}
  }
  function arcPoints(e,j,a,b){const span=Math.atan2(Math.sin(b-a),Math.cos(b-a));ctx.beginPath();ctx.arc(e.x,e.y,j,a,a+span,span<0);ctx.stroke();}
  function draw(){
@@ -9204,8 +9370,10 @@ const signalSidegun=(()=>{
   if(receipt&&vis(receipt.x,receipt.y,32)){const a=gameT-receipt.at,age=hush?0:clamp(a/.35,0,1),q=receipt;ctx.save();ctx.translate(q.bx,q.by);ctx.strokeStyle='#c9f5d3';ctx.globalAlpha=hush?.93:1-age*.62;ctx.lineWidth=1.5;
    for(const c of [-1,1]){const p=11+age*9;ctx.beginPath();ctx.moveTo(c*p,-9);ctx.lineTo(c*(p-6),0);ctx.lineTo(c*p,9);ctx.stroke();}ctx.restore();}
  }
- function info(){if(receipt)return {text:'VINKELTRÄFF',mini:'TR',color:'#c6f0d1'};const q=status();if(!q)return null;
-  if(q.key==='ready')return {text:'FRI VINKEL',mini:'FR',color:'#b8efcc'};
+ const formatCut=x=>'−'+x.toFixed(2).replace('.',',')+' s';
+ function info(){if(receipt?.saved>0)return {text:'KORSKOPPLING '+formatCut(receipt.saved),mini:'KS',color:'#f8e4ac',joined:true};
+  if(receipt)return {text:'VINKELTRÄFF',mini:'TR',color:'#c6f0d1'};const q=status();if(!q)return null;
+  if(q.key==='ready')return signalLeadLink.willReach(q)?{text:'KOPPLING REDO',mini:'KR',color:'#f8e4ac',joined:true}:{text:'FRI VINKEL',mini:'FR',color:'#b8efcc'};
   if(q.key==='cover')return {text:'SKYDD MELLAN',mini:'SK',color:'#f6b58d'};
   if(q.key==='other')return {text:'ANNAN FIENDE FÖRST',mini:'FI',color:'#f6b58d'};
   if(q.key==='range')return {text:'UTOM RÄCKHÅLL',mini:'UT',color:'#e8be9c'};
@@ -9215,7 +9383,7 @@ const signalSidegun=(()=>{
   if(tx<30||tx>W-30||ty<40||ty>H-55)return;
   const syTop=signalSafeTop+(H<480?126:142),syBottom=H-signalSafeBottom-(H<480?83:145),x=clamp(tx,signalSafeLeft+66,W-signalSafeRight-66),y=clamp(ty+33,syTop,syBottom);
   if(Math.abs(ty-y)<18)return;
-  ctx.save();ctx.font='800 10px monospace';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(h.text).width+13;ctx.fillStyle='#12252dec';ctx.strokeStyle=h.color;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x-w/2,y-8,w,16,4);ctx.fill();ctx.stroke();ctx.fillStyle=h.color;ctx.fillText(h.text,x,y+.3);ctx.restore();
+  ctx.save();ctx.font='800 10px monospace';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(h.text).width+(h.joined?22:13),cx=clamp(x,signalSafeLeft+w/2+7,W-signalSafeRight-w/2-7);ctx.fillStyle='#12252dec';ctx.strokeStyle=h.color;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(cx-w/2,y-8,w,16,4);ctx.fill();ctx.stroke();if(h.joined){const bx=cx-w/2+8;ctx.beginPath();ctx.moveTo(bx-3,y-4);ctx.lineTo(bx+3,y+4);ctx.moveTo(bx+3,y-4);ctx.lineTo(bx-3,y+4);ctx.stroke();}ctx.fillStyle=h.color;ctx.fillText(h.text,cx+(h.joined?4:0),y+.3);ctx.restore();
  }
  function bay(x,y,w){if(!present())return;const q=info();if(!q)return;ctx.save();ctx.font='bold 7px monospace';ctx.textAlign='right';ctx.textBaseline='top';ctx.fillStyle='#14272b';ctx.fillRect(x+w-15,y-10,14,9);ctx.strokeStyle=q.color;ctx.lineWidth=.8;ctx.strokeRect(x+w-14.5,y-9.5,13,8);ctx.fillStyle=q.color;ctx.fillText(q.mini,x+w-2,y-9);ctx.restore();}
  return {launch,classify,settle,tick,draw,front,bay,angleOK,route,status,info,state:()=>({mark,receipt,seconds,shift,degrees,reach})};
@@ -9532,6 +9700,54 @@ const signalClangScreen=(()=>{
  return {arm,step,draw,state,shape,hud,status};
 })();
 CARDS.push({n:'Klangskärm',d:'Blockera i närstrid: efter 0,24 s stoppas upp till tre inkommande skott framför dig. Skydd bryter bågen. Högst var 6,8:e sekund.',r:2,relay:'clang',cond:()=>P.level>=4&&!ST.clangScreen,f:()=>ST.clangScreen=true});
+/* Balanssteg adds steering response, never more top speed or another dash. */
+const signalTurnstep=(()=>{
+ const minimum=36,windowTime=.42,feel=.37,cooldown=5.4;
+ let wind=null,turn=null,done=null,mark=null,blocked=-1,next=-1,last='';
+ const radial=Math.PI*.5;
+ const aria=document.createElement('span');aria.className='signalTurnstepA11y';aria.setAttribute('role','status');aria.setAttribute('aria-atomic','true');document.body.append(aria);
+ const open=(x,y)=>!firstWorldHit(P.x,P.y,x*25,y*25,P.r*.8)&&P.x+x*12>=P.r&&P.y+y*12>=P.r&&P.x+x*12<=WORLD.w-P.r&&P.y+y*12<=WORLD.h-P.r;
+ runResets.push(()=>{wind=turn=done=mark=null;blocked=next=-1;last='';aria.textContent=''});
+ function begin(){wind=ST.turnstep&&gameT>=next?{x:P.x,y:P.y}:null;turn=done=mark=null;blocked=-1;}
+ function finish(){if(!wind)return;const x=P.x-wind.x,y=P.y-wind.y,n=Math.hypot(x,y);wind=null;
+  if(n>=minimum)turn={ux:x/n,uy:y/n,until:gameT+windowTime,x:P.x,y:P.y};}
+ function accel(mx,my,mm){if(!ST.turnstep)return 1;const m=Math.hypot(mx,my);if(m<.65){done=null;return 1;}
+  const x=mx/m,y=my/m;
+  if(done){if(gameT<done.until&&x*done.dx+y*done.dy>=.768)return 1.85;done=null;}
+  if(!turn)return 1;
+  if(gameT>=turn.until){turn=null;return 1;}
+  if(x*turn.ux+y*turn.uy>.5)return 1;
+  if(!open(x,y)){blocked=gameT;return 1;}
+  done={dx:x,dy:y,until:gameT+feel,x:P.x,y:P.y};mark={...done,shownUntil:gameT+.58};turn=null;blocked=-1;next=gameT+cooldown;return 1.85;
+ }
+ function status(){if(done&&gameT<done.until)return'BALANSSTEG';if(turn&&gameT<turn.until)return'SVÄNG NU';if(gameT<next)return'BALANS '+Math.ceil(next-gameT)+' s';return'BALANS REDO';}
+ function eligible(){return !!ST.turnstep&&!!ST.dashOk&&mode==='run'&&!P.dead&&!paused&&!mapCinemaActive&&!document.body.classList.contains('fieldGuideVisible');}
+ function cue(){if(!eligible())return null;
+  if(done&&gameT<done.until)return{kind:'steer',text:'BALANSSTEG',ratio:clamp((done.until-gameT)/feel,0,1)};
+  if(turn&&gameT<turn.until)return{kind:gameT-blocked<.085?'blocked':'turn',text:gameT-blocked<.085?'VÄG SPÄRRAD':'SVÄNG NU',ratio:clamp((turn.until-gameT)/windowTime,0,1)};
+  if(mark&&gameT<mark.shownUntil)return{kind:'used',text:'SVÄNG KLAR',ratio:0};
+  return null;
+ }
+ function show(){const phase=cue()?.kind||'',msg=({turn:'Balanssteg: styr åt sidan eller bakåt nu.',blocked:'Den riktningen är spärrad. Balanssteget är kvar.',steer:'Balanssteg aktivt, snabbare styrrespons.',used:'Balanssteg avslutat.'})[phase]||'';if(msg!==last)aria.textContent=last=msg;}
+ function point(x,y,dx,dy,size,ink,closed){ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx));ctx.strokeStyle='#101e2a';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  if(closed){ctx.moveTo(-size,-size*.64);ctx.lineTo(size,size*.64);ctx.moveTo(-size,size*.64);ctx.lineTo(size,-size*.64);}else{ctx.moveTo(-size,-size*.76);ctx.lineTo(size,0);ctx.lineTo(-size,size*.76);}ctx.stroke();ctx.strokeStyle=ink;ctx.lineWidth=1.5;ctx.stroke();ctx.restore();}
+ function draw(){const q=cue();if(!q)return;const calm=signalCalm||signalPref.matches;
+  ctx.save();
+  if(turn){const a=Math.atan2(turn.uy,turn.ux);for(const off of [-radial,radial,Math.PI]){const x=Math.cos(a+off),y=Math.sin(a+off),free=open(x,y);point(P.x+x*37,P.y+y*37,x,y,free?5:4,free?'#c6f0de':'#e7ac8e',!free);}}
+  if(mark){const v=mark.until-feel;const opacity=calm?1:clamp((mark.shownUntil-gameT)/.24,.32,1);ctx.globalAlpha=opacity;
+   const progress=calm?.67:clamp((gameT-v)/feel,0,1),d=21+progress*14;point(P.x+mark.dx*d,P.y+mark.dy*d,mark.dx,mark.dy,7,'#c6f4da',false);ctx.globalAlpha=1;}
+  ctx.restore();
+ }
+ function front(){const q=cue();if(!q)return;
+  const ink=q.kind==='blocked'?'#ffcfaa':'#c8f4e4',x=W*.5,y=H<340?Math.max(66,Math.min(H-90,H*.26)):Math.max(76,H*.26),w=q.kind==='blocked'?131:118,h=25;
+  ctx.save();ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillStyle='#152634';ctx.strokeStyle=ink;ctx.lineWidth=1.25;
+  ctx.beginPath();ctx.roundRect(x-w*.5,y-h*.5,w,h,5);ctx.fill();ctx.stroke();ctx.fillStyle=ink;ctx.fillText(q.text,x,y+1);
+  if(q.ratio>0){const cells=5,visible=Math.ceil(q.ratio*cells);for(let i=0;i<cells;i++){ctx.fillStyle=i<visible?ink:'#496474';ctx.fillRect(x-21+i*9,y+6,6,2)}}ctx.restore();
+ }
+ return{begin,finish,accel,show,draw,front,cue,status,state:()=>({wind,turn,done,mark,blocked,next,minimum,windowTime,feel,cooldown})};
+})();
+CARDS.push({n:'Balanssteg',d:'Efter en riktig dash: styr minst 60° åt sidan eller bakåt inom 0,42 s. I 0,37 s styr du snabbare utan extra maxfart, så länge du håller riktningen. Högst var 5,4:e sekund.',r:2,relay:'turnstep',cond:()=>P.level>=4&&ST.dashOk&&!ST.turnstep,f:()=>{ST.turnstep=true;}});
+const turnstepStyle=document.createElement('style');turnstepStyle.textContent='.signalTurnstepA11y{position:fixed;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;pointer-events:none}';document.head.append(turnstepStyle);
 /* Efterledning remembers the path actually traversed, then releases one delayed pulse. */
 const signalAfterline=(()=>{
  const wait=.30,cooldown=5.4,linger=.45,width=13;
@@ -9733,8 +9949,74 @@ const signalFieldWeave=(()=>{
  return {launch,update,draw,label};
 })();
 
+/* The prism listens to actual manual discharges, never to weapon selection or passives. */
+const signalPrismRelay=(()=>{
+ const ID='vaxelprisma',span=2.8,reach=143,r=4,fork=.29;let first=null,trace=null,spoken='';
+ const sr=document.createElement('span');sr.id='signalPrismStatus';sr.setAttribute('role','status');sr.setAttribute('aria-atomic','true');sr.style.cssText='position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none';document.body.append(sr);
+ runResets.push(()=>{first=trace=null;spoken='';sr.textContent=''});
+ function uses(id){return WEAPONS[id]?.manual&&WEAPONS[id].kind!=='melee';}
+ function kit(){let n=0;for(const id of ownedWeapons)if(uses(id)&&++n===2)return true;return false;}
+ function present(){return ownedWeapons.includes(ID)&&mode==='run'&&!P.dead&&!paused;}
+ function primed(){return present()&&kit()&&first&&ownedWeapons.includes(first.id)&&gameT-first.at<span&&!(wcd[ID]>0);}
+ function route(x,y,a){const dx=Math.cos(a)*reach,dy=Math.sin(a)*reach,wall=firstWorldHit(x,y,dx,dy,r);
+  let end=wall?wall.t:1,target=null;
+  enemies.each(e=>{if(e._dead||e._killing||e.spawnT>0||Math.abs(e.x-x)>reach+e.r||Math.abs(e.y-y)>reach+e.r)return;
+   const impact=impactCircle(x,y,dx,dy,e.x,e.y,e.r+r);if(impact<0||impact>=end)return;end=impact;target=e;});
+  return{a,x:x+dx*end,y:y+dy*end,stop:target?'hit':wall?'wall':'miss',target,key:target?target._shotKey:0};
+ }
+ function observe(id,aim){if(!present()||!kit()||!uses(id)||!ownedWeapons.includes(id)||wcd[ID]>0||!Number.isFinite(aim))return false;
+  if(!primed()||first.id===id){first={id,at:gameT};return false;}
+  const x=P.x,y=P.y,orig=first.id,w=WEAPONS[ID],mod=WM(ID),b=1+.25*(wl(ID)-1);
+  const damage=ST.dmg*w.dmg*b*(1+.12*mod.muz)*(1+.15*mod.edge)*(1+.05*mod.barrel)*(mod.evo?1.4:1);
+  first=null;wcd[ID]=weaponCooldown(ID,w,mod);
+  const lanes=[route(x,y,aim-fork),route(x,y,aim+fork)];const keys=new Set();
+  for(const k of lanes){const e=k.target;if(!e)continue;if(keys.has(k.key)){k.stop='repeat';continue;}if(e._dead||e._killing||e._shotKey!==k.key){k.stop='miss';continue;}
+   keys.add(k.key);hurtEnemy(e,damage,false,ID,k.a,true);}
+  trace={x,y,t:gameT,aim,orig,id,lanes,count:keys.size};beep(keys.size?777:346,.12,'triangle',.034,keys.size?935:240);return true;
+ }
+ function stateCue(){
+  if(!present()||!kit())return null;
+  if(trace&&gameT-trace.t<.78)return {phase:'receipt',text:'PRISMA · '+(trace.count===1?'1 TRÄFF':trace.count?trace.count+' TRÄFFAR':'INGEN TRÄFF'),fill:1,word:'SLAG',accent:trace.count?'#e1d0ff':'#acbdca',count:trace.count};
+  if(!primed())return null;
+  const wait=uses(CURW)&&CURW!==first.id&&ownedWeapons.includes(CURW),ok=wait&&(MAG[CURW]??magSize(CURW))>0&&reloadT<=0&&!(wcd[CURW]>0);
+  const cue=ok?'PRISMA REDO':wait?'VÄNTAR PÅ SKOTT':'VÄXLA VAPEN';
+  return{phase:ok?'ready':wait?'wait':'sample',text:cue,fill:clamp(1-(gameT-first.at)/span,0,1),word:ok?'REDO':wait?'VÄNT':'VÄXLA',accent:ok?'#e1d0ff':'#c3cde9'};
+ }
+ function sync(){const q=stateCue(),s=q?q.phase==='receipt'?q.count===1?'Växelprisma: en träff.':q.count?'Växelprisma: '+q.count+' träffar.':'Växelprisma: ingen träff.':q.phase==='ready'?'Växelprisma är redo för andra skottet.':q.phase==='wait'?'Växelprisma väntar på ett avfyrat skott.':'Första skottet registrerat. Växla vapen.':'';
+  if(s!==spoken){spoken=s;sr.textContent=s;}}
+ function label(short){const q=stateCue();return q?(short?q.phase==='receipt'?'VP':'1/2':q.word):wcd[ID]>0?(short?'·':'VILAR'):short?'VP':'REDO';}
+ function bay(x,y,w){const q=stateCue();if(!q||q.phase==='receipt')return;
+  ctx.save();ctx.fillStyle='#18232d';ctx.fillRect(x+2,y+2,w-4,2);ctx.fillStyle=q.accent;ctx.fillRect(x+2,y+2,(w-4)*q.fill,2);ctx.restore();}
+ function marker(q){ctx.beginPath();
+  if(q.phase==='receipt'&&q.count){ctx.moveTo(-5,0);ctx.lineTo(0,-4);ctx.lineTo(5,0);ctx.lineTo(0,4);ctx.closePath();}
+  else if(q.phase==='receipt'){ctx.moveTo(-3,-3);ctx.lineTo(3,3);ctx.moveTo(-3,3);ctx.lineTo(3,-3);}
+  else if(q.phase==='ready'){ctx.moveTo(-5,-3);ctx.lineTo(-1,0);ctx.lineTo(-5,3);ctx.moveTo(1,-3);ctx.lineTo(5,0);ctx.lineTo(1,3);}
+  else{ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.moveTo(1,-3);ctx.lineTo(4,0);ctx.lineTo(1,3);}
+  ctx.strokeStyle=q.accent;ctx.stroke();
+ }
+ function plate(q){if(!q)return null;const short=W>H&&H<445,z=signalView.zoom,rx=P.x*z+signalView.x,ry=P.y*z+signalView.y,w=128,h=20,
+  l=signalSafeLeft+(short?122:9),r=W-signalSafeRight-(short?122:9),floor=H-signalSafeBottom-(short?81:197),ceil=short?93:152;
+  if(r-l<w||floor-ceil<h)return null;return {...q,x:clamp(rx,l+w*.5,r-w*.5),y:clamp(ry-34,ceil,floor),w,h};}
+ function front(){const q=plate(stateCue());if(!q)return;const{x,y,w,h}=q;
+  ctx.save();ctx.translate(x,y);ctx.lineWidth=1.1;ctx.fillStyle='#192333f4';ctx.strokeStyle=q.accent;ctx.beginPath();ctx.roundRect(-w*.5,-h*.5,w,h,4);ctx.fill();ctx.stroke();
+  ctx.translate(-w*.5+10,-1);marker(q);ctx.translate(w*.5-10,0);ctx.font='800 9px monospace';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=q.accent;ctx.fillText(q.text,6,-.6);
+  if(q.phase!=='receipt')ctx.fillRect(-w*.5+5,7,(w-10)*q.fill,1);ctx.restore();}
+ function draw(){if(!present()||!trace||gameT-trace.t>=.41||!vis(trace.x,trace.y,reach+20))return;
+  const calm=signalCalm||signalPref.matches,age=(gameT-trace.t)/.41;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=calm?.93:Math.max(.13,1-age);
+  for(const k of trace.lanes){const color=k.stop==='wall'?'#bfd8e7':k.stop==='repeat'?'#a3a4bc':'#e4cdff',dx=k.x-trace.x,dy=k.y-trace.y;
+   ctx.strokeStyle='#142536';ctx.lineWidth=4.1;ctx.beginPath();ctx.moveTo(trace.x,trace.y);ctx.lineTo(k.x,k.y);ctx.stroke();
+   if(!calm&&k.stop!=='wall'){ctx.save();ctx.strokeStyle='#9c76df';ctx.globalAlpha*=.39;ctx.lineWidth=5.6;ctx.beginPath();ctx.moveTo(trace.x+dx*age*.63,trace.y+dy*age*.63);ctx.lineTo(trace.x+dx*clamp(age*.63+.33,0,1),trace.y+dy*clamp(age*.63+.33,0,1));ctx.stroke();ctx.restore();}
+   ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(trace.x,trace.y);ctx.lineTo(k.x,k.y);ctx.stroke();
+   ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.a);ctx.beginPath();if(k.stop==='hit'){ctx.moveTo(-6,0);ctx.lineTo(0,-5);ctx.lineTo(6,0);ctx.lineTo(0,5);ctx.closePath();}
+   else if(k.stop==='wall'){ctx.moveTo(-4,-4);ctx.lineTo(4,4);ctx.moveTo(4,-4);ctx.lineTo(-4,4);}else if(k.stop==='repeat'){ctx.moveTo(0,-4);ctx.lineTo(0,4);}
+   else{ctx.moveTo(-3,-3);ctx.lineTo(0,0);ctx.lineTo(-3,3);}ctx.stroke();ctx.restore();}
+  ctx.restore();
+ }
+ return{kit,observe,draw,front,label,state:()=>({trace,first,span,reach,fork}),route,primed,sync,stateCue,plate,bay};
+})();
 const signalLeadLink=(()=>{
- const grab=195,stretch=230,charge=.72;let line=null,mark=null;
+ const grab=195,stretch=230,charge=.72,maxCut=.20,floor=.065;let line=null,mark=null;
  const reset=()=>{line=null;mark=null;};runResets.push(reset);
  function visible(e){return !firstWorldHit(P.x,P.y,e.x-P.x,e.y-P.y,1.5)}
  function live(e,serial=e._shotKey){return !e._dead&&!e._killing&&e.spawnT<=0&&e._shotKey===serial;}
@@ -9748,8 +10030,13 @@ const signalLeadLink=(()=>{
   line={e,serial:e._shotKey,id,at:gameT,left:charge,dmg:Math.min(92,ST.dmg*w.dmg*mul)};
   beep(440,.055,'triangle',.033,586);return true;
  }
+ function canJoin(e){const a=line;return !!(ST.lineJoin&&a&&a.e===e&&!a.joined&&a.left>floor+.009&&mode==='run'&&!paused&&!P.dead&&ownedWeapons.includes('sidled')&&ownedWeapons.includes(a.id)&&live(e,a.serial)&&dist2(P,e)<=stretch**2&&visible(e));}
+ function willReach(q){return !!(q&&q.key==='ready'&&!(wcd.sidled>0)&&!reloadT&&magLeft('sidled')>0&&canJoin(q.e)&&line.left>Math.max(0,Math.hypot(q.tx-q.x,q.ty-q.y)-18)/WEAPONS.sidled.spd+floor+.032);}
+ function join(e){if(!canJoin(e))return 0;
+  const saved=Math.min(maxCut,line.left-floor);line.left-=saved;line.joined=saved;return saved;
+ }
  function end(kind,x,y,why=''){
-  const a=line;line=null;mark={kind,why,x,y,px:P.x,py:P.y,at:gameT};
+  const a=line;line=null;mark={kind,why,x,y,px:P.x,py:P.y,at:gameT,joined:a.joined||0};
   if(kind==='snap'){retry(a.id,.94);beep(245,.065,'triangle',.041,155);}
  }
  function update(dt){
@@ -9768,7 +10055,7 @@ const signalLeadLink=(()=>{
  }
  const linger=.42;
  function label(narrow=false){
-  if(line)return narrow?'KOP':'LINA';
+  if(line)return line.joined?(narrow?'KS':'KOPPLAD'):(narrow?'KOP':'LINA');
   if(mark&&gameT-mark.at<linger)return mark.kind==='pulse'?(narrow?'PUL':'PULS'):(narrow?'AV':'BRÖT');
   return 'AUTO';
  }
@@ -9782,10 +10069,11 @@ const signalLeadLink=(()=>{
   const quiet=signalCalm||signalPref.matches,a=line;
   if(a&&live(a.e,a.serial)){
    const e=a.e,p=clamp(1-a.left/charge,0,1),f=quiet?Math.floor(p*4)/4:p,dx=e.x-P.x,dy=e.y-P.y,len=Math.hypot(dx,dy)||1;
-   const head=Math.min(11,len*.32),tail=Math.min(e.r+4,len*.54),sx=P.x+dx/len*head,sy=P.y+dy/len*head,ex=e.x-dx/len*tail,ey=e.y-dy/len*tail,thin=p>.80?'#fff0c7':'#dab9ff';
+   const head=Math.min(11,len*.32),tail=Math.min(e.r+4,len*.54),sx=P.x+dx/len*head,sy=P.y+dy/len*head,ex=e.x-dx/len*tail,ey=e.y-dy/len*tail,thin=a.joined?'#ffe2a0':p>.80?'#fff0c7':'#dab9ff';
    ctx.save();ctx.lineCap='round';ctx.strokeStyle='#19253a';ctx.lineWidth=5.5;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
    ctx.strokeStyle='#9284c4';ctx.lineWidth=1.5;ctx.stroke();ctx.strokeStyle=thin;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+(ex-sx)*f,sy+(ey-sy)*f);ctx.stroke();
    if(!quiet){ctx.strokeStyle='#d9c1ff9a';ctx.lineWidth=1.1;ctx.setLineDash([3,8]);ctx.lineDashOffset=-p*18;ctx.beginPath();ctx.moveTo(sx-dy/len*2,sy+dx/len*2);ctx.lineTo(ex-dy/len*2,ey+dx/len*2);ctx.stroke();ctx.setLineDash([]);}
+   if(a.joined){ctx.save();ctx.translate(sx+(ex-sx)*.38,sy+(ey-sy)*.38);ctx.rotate(Math.atan2(dy,dx));ctx.strokeStyle='#fde1a5';ctx.fillStyle='#182432';ctx.lineWidth=1.35;ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(6,0);ctx.lineTo(0,5);ctx.lineTo(-6,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-3,-3);ctx.lineTo(3,3);ctx.moveTo(3,-3);ctx.lineTo(-3,3);ctx.stroke();ctx.restore();}
    clip(e.x,e.y,e.r+4,thin,false);ctx.fillStyle='#242041';ctx.strokeStyle='#e8cbfc';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(sx,sy,5.5,0,Math.PI*2);ctx.fill();ctx.stroke();
    ctx.fillStyle='#141a2b';ctx.fillRect(e.x-14,e.y+e.r+9,28,4);ctx.fillStyle=thin;ctx.fillRect(e.x-13,e.y+e.r+10,26*f,2);ctx.restore();return;
   }
@@ -9801,8 +10089,9 @@ const signalLeadLink=(()=>{
   ctx.restore();
  }
  function state(){return{line,mark,charge,stretch,grab};}
- return {launch,update,draw,state,reset,label};
+ return {launch,update,draw,state,reset,label,canJoin,join,willReach};
 })();
+CARDS.push({n:'Korskoppling',d:'Gör en riktig vinkelträff på Ledlinans mål medan linan laddar: pulsen kommer upp till 0,20 s tidigare. Fri sikt krävs. En gång per lina.',r:3,synergy:'join',cond:()=>signalExistingSynergy.ready('join',ownedWeapons),f:()=>ST.lineJoin=true});
 
 /* The return disc owns its two legs, not the generic piercing projectile. */
 /* Actual freeze -> actual disc contact -> catch -> small defensive area, with no extra damage. */
@@ -10786,6 +11075,69 @@ const signalSirenThread=(()=>{
  return{bind,breakFrom,tick,draw,front,trace,receipt,state:()=>({pending:pending.slice(),results:results.slice(),range,warn,hesitate,cap})};
 })();
 /* Ekoheden: redirect shallow water once. Real walking traction, never a solid or a hit. */
+/* Ekoheden reeds are non-solid; contacting actual stems leaves a short directional trace. */
+const signalReeds=(()=>{
+ const rows=[],bins=new Map(),cell=72,own=2.15,other=2.6;let initialized=false;
+ const live=()=>runMapId==='m4'&&mode==='run'&&!paused&&!P.dead&&!mapCinemaActive;
+ runResets.push(()=>{rows.length=0;bins.clear();initialized=false;});
+ const key=(x,y)=>x*8192+y;
+ function add(x,y,r,h){
+  if(x<22||y<22||x>WORLD.w-22||y>WORLD.h-22||rows.length>=72)return;
+  if(firstWorldHit(x-8,y,16,0,r*.58)||firstWorldHit(x,y-8,0,16,r*.58))return;
+  const id=rows.length,t={id,x,y,r,h,at:-99,angle:0,origin:'',lift:0,entry:-99};rows.push(t);
+  const k=key(Math.floor(x/cell),Math.floor(y/cell));if(bins.has(k))bins.get(k).push(t);else bins.set(k,[t]);
+ }
+ function seed(){if(initialized||!live())return;initialized=true;
+  for(const [dx,dy,r,h] of [[-71,48,18,17],[-91,39,13,15],[-111,57,12,13],[-115,79,17,19],[56,63,19,19],[79,70,12,13],[97,62,16,18],[123,76,12,14],[-53,-68,16,20],[-72,-78,13,15],[-94,-65,17,18],[56,-80,18,21],[77,-70,13,14],[95,-59,12,15]])add(WORLD.w/2+dx,WORLD.h/2+dy,r,h);
+  wobjs.each(o=>{if(o.kind==='grass')add(o.x,o.y,o.r*.80,o.r+3);});
+ }
+ function cross(actor,ox,oy,dash){
+  if(!initialized||!live()||actor!==P&&(actor._dead||actor._killing||actor.frozen>0||actor.spawnT>0||['fladdermus','gast','piloten','tystnaden','vampyr'].includes(actor.type)))return 0;
+  const x=actor.x,y=actor.y,dx=x-ox,dy=y-oy,dd=dx*dx+dy*dy;if(!(dd>.06)||dd>95**2)return 0;
+  const body=actor===P?6:Math.min(13,actor.r*.44),pad=body+21;
+  const x0=Math.floor((Math.min(ox,x)-pad)/cell),x1=Math.floor((Math.max(ox,x)+pad)/cell),y0=Math.floor((Math.min(oy,y)-pad)/cell),y1=Math.floor((Math.max(oy,y)+pad)/cell);
+  let n=0;for(let i=x0;i<=x1;i++)for(let j=y0;j<=y1;j++){const group=bins.get(key(i,j));if(!group)continue;
+   for(const t of group){const part=clamp(((t.x-ox)*dx+(t.y-oy)*dy)/dd,0,1),tx=ox+dx*part,ty=oy+dy*part;
+    if((t.x-tx)**2+(t.y-ty)**2>(t.r+body)**2||!Number.isFinite(body)||firstWorldHit(tx,ty,t.x-tx,t.y-ty,0))continue;
+    const type=actor===P?'own':'other',age=gameT-t.at,ang=Math.atan2(dy,dx);
+    if(age>.20||type!==t.origin&&gameT-t.entry>.26)t.entry=gameT;
+    t.at=gameT;t.angle=ang;t.lift=dash?1:.75;t.origin=type;n++;
+   }
+  }return n;
+ }
+ function phase(t){const age=gameT-t.at,limits=t.origin==='own'?own:other,quiet=signalCalm||signalPref.matches,fresh=age<limits&&age>=0,entry=gameT-t.entry;
+  const rising=fresh&&age>limits-.64,returning=rising?clamp((limits-age)/.64,0,1):1;
+  return {age,quiet,fresh,rising,bent:fresh?quiet?.73:returning*returning*(3-2*returning):0,puffs:fresh&&!quiet&&entry>=0&&entry<.38?3:0,entry};}
+ function trace(t,q){
+  ctx.save();ctx.translate(0,5);ctx.rotate(t.angle);
+  ctx.lineWidth=1.35;ctx.lineCap='round';ctx.strokeStyle=t.origin==='own'?'#bddbd0':'#efd29a';
+  ctx.beginPath();if(t.origin==='own'){ctx.moveTo(-8,1);ctx.quadraticCurveTo(-3,2,5,-1);ctx.moveTo(1,-4);ctx.lineTo(5,-1);ctx.lineTo(2,2);}
+  else{ctx.moveTo(-9,-3);ctx.quadraticCurveTo(-4,-2,3,-5);ctx.moveTo(-9,2.5);ctx.quadraticCurveTo(-4,4,3,1);ctx.moveTo(6,-4);ctx.lineTo(8,-3);ctx.moveTo(6,2);ctx.lineTo(8,3);}ctx.stroke();ctx.restore();
+ }
+ function fluff(t,q,i){const f=q.entry/.38,v=t.lift===1?18:12;
+  ctx.save();ctx.translate(Math.cos(t.angle)*(5+v*f+i*2),Math.sin(t.angle)*(4+v*f+i*2)-4-f*8-i*2);ctx.rotate(t.angle+(i-1)*.63+f*.42);
+  ctx.globalAlpha=(1-f)*.66;ctx.fillStyle=i===1?'#e6ddb8':'#aab99a';ctx.beginPath();ctx.ellipse(0,0,1.7+i*.22,.65,0,0,7);ctx.fill();ctx.restore();
+ }
+ function draw(){if(runMapId!=='m4'||(mode!=='run'&&mode!=='dying'))return;
+  let budget=12;
+  for(const t of rows){if(!vis(t.x,t.y,32))continue;const q=phase(t);
+   ctx.save();ctx.translate(t.x,t.y);
+   ctx.fillStyle='#152b2cc0';ctx.beginPath();ctx.ellipse(1,4,t.r*.86,5.2,.05,0,7);ctx.fill();
+   ctx.fillStyle=q.fresh?'#5c71536e':'#556f56a4';ctx.beginPath();ctx.ellipse(0,3,t.r*.71,3.55,0,0,7);ctx.fill();
+   ctx.strokeStyle=q.fresh?'#9aac825d':'#73947e58';ctx.lineWidth=.85;ctx.beginPath();ctx.ellipse(0,3,t.r*.79,4.4,.06,.07,Math.PI*.84);ctx.stroke();
+   const wx=Math.cos(t.angle),wy=Math.sin(t.angle),bend=q.bent*t.lift;
+   for(let i=-3;i<=3;i++){const u=i*t.r*.224,v=(i%3)*1.1,height=t.h-Math.abs(i)*1.8+(i%2?.48:-1),h=height*(1-bend*.66),drift=q.quiet?0:Math.sin(gameT*1.64+i+t.id)*1.65*(1-bend)*(i%2?1:.64),tip=u+i*1.25+wx*bend*17+drift,last=v-h+bend*wy*8,mx=u*.41+tip*.59,my=v-h*.58;
+    ctx.lineCap='round';ctx.strokeStyle=i%2?'#7f9f7e':'#a2b895';ctx.lineWidth=i%2?1.05:1.5;ctx.beginPath();ctx.moveTo(u,v+2);ctx.quadraticCurveTo(mx,my,tip,last);ctx.stroke();
+    const side=i%2?-1:1;
+    if(i!==0){ctx.fillStyle=i%2?'#6e9a77':'#93a985';ctx.beginPath();ctx.moveTo(mx,my+3);ctx.quadraticCurveTo(mx+side*(4+Math.abs(i)),my-4,mx+side*(2+Math.abs(i)),my-7);ctx.quadraticCurveTo(mx+side*2,my-1,mx,my+3);ctx.fill();}
+    if(i%2===0){ctx.fillStyle=q.fresh?'#d8d0a5':'#c5ca9a';ctx.beginPath();ctx.ellipse(tip,last,1.4,2.65,bend*t.angle+drift*.1,0,7);ctx.fill();ctx.fillStyle='#f4e4b486';ctx.fillRect(tip-.3,last-1.4,.6,1.6);}}
+   if(q.fresh)trace(t,q);
+   for(let i=0;i<q.puffs&&budget>0;i++,budget--)fluff(t,q,i);
+   ctx.restore();
+  }
+ }
+ return{seed,cross,draw,phase,state:()=>rows};
+})();
 const signalMireValve=(()=>{
  const len=47,wide=20,gap=47,span=9;let q=null,seeded=false,foot=false,wetAt=-10;
  const quiet=()=>signalCalm||signalPref.matches;
@@ -11068,6 +11420,41 @@ const signalVent=(()=>{
  }
  return {prepare,near,cross,tick,draw,front,state:()=>site,edge,tagPlace,caption};
 })();
+/* Note real health loss exactly where it commits. Old saves need no migration. */
+const KN={shambler:'en Shambler',runner:'en Sprinter',brute:'en Brut',spitter:'en Spottare',vampyr:'en Vampyr',skelett:'ett Skelett',fladdermus:'en Fladdermus',varg:'en Varg',gast:'ett Spöke',drottning:'Sirenen',golem:'en Golem',spindel:'en Spindel',sprangare:'en Sprängare',shaman:'en Schaman',klyvling:'en Klyvling',splittrare:'en Splittrare',boss:'en zonboss',piloten:'Piloten',tystnaden:'Tystnaden',get kung(){return runMapId==='m4'?'Tystnaden':runMapId==='m2'?'Sändarvakten':runMapId==='m3'?'Fyrvaktaren':'Dirigenten'}};
+function signalRunReason(cause,source){
+ const target=source&&saveHas(KN,source)?KN[source]:null;
+ if(cause==='contact')return target?'Närkontakt med '+target:'Närkontakt med en fiende';
+ if(cause==='projectile')return target?'Projektil från '+target:'En fientlig projektil';
+ return ({barrel:'En exploderande tunna',meteor:'Ett meteornedslag',resonans:'En resonansvåg',slam:'Golemens markslag',tretakt:'Dirigentens tretakt',returpuls:'Zonbossens Returpuls',sprangare:'En Sprängares explosion',burner:'En Brännares explosion',explosion:'En explosiv fiende'})[cause]||'';
+}
+const signalLossLog=(()=>{
+ const history=[],cap=4,fmt=new Intl.NumberFormat('sv-SE',{maximumFractionDigits:1});
+ runResets.push(()=>{history.length=0});
+ function note(before,after,cause,source){if(mode!=='run'||P.dead||!Number.isFinite(before)||!Number.isFinite(after)||before<=0||before<=after||!Number.isFinite(gameT))return;
+  if(history.length>=cap)history.shift();const diff=Math.max(0,after),label=signalRunReason(cause,source),reason=typeof label==='string'&&label?label:'Annan fältskada';
+  history.push({t:Math.max(0,gameT),before,after:diff,reason,saved:false});}
+ function rescue(){const a=history[history.length-1];if(a&&a.t===gameT&&a.after===0)a.saved=true;}
+ const snapshot=()=>history.map(h=>({...h}));
+ const num=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+ function safeRows(data){return Array.isArray(data)&&data.length>0&&data.length<=cap&&data.every(x=>x&&num(x.t)&&x.t<=604800&&num(x.before)&&num(x.after)&&x.before>x.after&&typeof x.reason==='string'&&x.reason.length>0&&x.reason.length<=100&&typeof x.saved==='boolean'&&(!x.saved||x.after===0))?data:null;}
+ function view(data){if(!safeRows(data))return null;
+  const box=document.createElement('section');box.className='signalLossLog';box.setAttribute('aria-labelledby','signalLossTitle');
+  const h=document.createElement('h3');h.id='signalLossTitle';h.textContent='Senaste skador';
+  const explain=document.createElement('p');explain.className='signalLossExplain';explain.textContent='Nyast först. Läkt HP visas inte.';
+  const list=document.createElement('ol');list.reversed=true;
+  for(const hit of data.slice().reverse()){
+   const row=document.createElement('li'),name=document.createElement('strong'),detail=document.createElement('span');
+   const title=document.createElement('div'),stamp=document.createElement('time');title.className='signalLossHead';stamp.dateTime='PT'+Math.floor(hit.t)+'S';stamp.textContent=fmtT(hit.t);
+   name.textContent=hit.reason;title.append(stamp,name);detail.textContent='−'+fmt.format(hit.before-hit.after)+(hit.saved?' HP före räddningen · ':' HP · ')+fmt.format(hit.before)+' → '+fmt.format(hit.saved?1:hit.after)+' HP';row.append(title,detail);
+   if(hit.after===0&&!hit.saved){row.classList.add('signalLossFatal');const flag=document.createElement('small');flag.textContent='Sista träffen';row.append(flag);}
+   if(hit.saved){const flag=document.createElement('small');flag.textContent='Sista andetaget räddade dig';row.classList.add('signalLossRescue');row.append(flag);}list.append(row);
+  }
+  box.append(h,explain,list);return box;
+ }
+ const css=document.createElement('style');css.textContent=`.signalBuildScroll .signalLossLog{margin:7px 0 10px}.signalBuildScroll .signalLossLog h3{margin:0 0 4px;color:#f4dcb7}.signalLossLog ol{list-style:none;padding:0;margin:0;display:grid;gap:4px}.signalLossLog li{display:grid;gap:2px;padding:5px 7px;background:#192a32;border:1px solid #49616a;border-radius:5px;color:#ebeeeb;font-size:11px;line-height:1.22}.signalLossLog li span,.signalLossLog li small{color:#edcdbb}.signalLossLog li small{color:#e9d9a9;font-size:10px}`;document.head.append(css);
+ return{note,rescue,snapshot,view,safeRows};
+})();
 /* Session-only counters, then a bounded snapshot in the existing last-rund save. */
 const signalBuildLog=(()=>{
  let cards=[],picks=0,blocks=0,chests=0,best=0;
@@ -11083,11 +11470,22 @@ const signalBuildLog=(()=>{
   el('.signalBuildWhere').textContent=x.map+' · '+fmtT(r.t)+' · Nivå '+x.level;
   const ctr=el('.signalBuildCounters');for(const [n,label] of [[x.best,'Längsta svit'],[x.blocks,'Stoppade slag/skott'],[x.chests,'Fältkistor'],[x.picks,'Valda kort']]){const d=make('div','');d.append(make('b',n),make('span',label));ctr.append(d)}
   if(x.reason){const reason=make('p','Sista träffen: '+x.reason);reason.className='signalBuildReason';ctr.after(reason)}
+  const loss=signalLossLog.view(r.damageLog);
   const weap=el('.signalBuildWeapons'),list=el('.signalBuildCards');for(const [id,lvl] of x.weapons)weap.append(make('li',WEAPONS[id].name+' · nivå '+lvl));if(!x.weapons.length)weap.append(make('li','Inga vapen'));
   list.start=Math.max(1,x.picks-x.cards.length+1);for(const name of x.cards)list.append(make('li',name));if(!x.cards.length)list.replaceWith(make('p','Inga kort valdes den här rundan.'));
   if(under)under.hidden=true;document.body.append(o);const btn=el('button'),scroll=el('.signalBuildScroll');
   const close=()=>{o.remove();if(under)under.hidden=false;if(trigger?.isConnected)trigger.focus({preventScroll:true})};
-  btn.onclick=close;btn.focus({preventScroll:true});o.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===btn?scroll:btn).focus({preventScroll:true})}};
+  const focusable=[scroll,btn];
+  if(loss){
+   const summary=document.createElement('div'),nav=document.createElement('nav'),overview=make('button','Översikt'),hits=make('button','Träffar ('+r.damageLog.length+')');
+   nav.className='signalBuildViews';nav.setAttribute('aria-label','Vyer i byggloggen');
+   while(scroll.firstChild)summary.append(scroll.firstChild);scroll.append(summary,loss);scroll.id='signalBuildView';
+   for(const control of [overview,hits]){control.type='button';control.setAttribute('aria-controls',scroll.id);nav.append(control);}
+   scroll.before(nav);
+   const show=detail=>{summary.hidden=detail;loss.hidden=!detail;overview.setAttribute('aria-pressed',String(!detail));hits.setAttribute('aria-pressed',String(detail));scroll.setAttribute('aria-label',detail?'Senaste skador':'Rundans detaljer');scroll.scrollTop=0;};
+   overview.onclick=()=>show(false);hits.onclick=()=>show(true);show(false);focusable.unshift(overview,hits);
+  }
+  btn.onclick=close;btn.focus({preventScroll:true});o.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Tab'){e.preventDefault();const t=focusable.indexOf(document.activeElement),i=t<0?(e.shiftKey?focusable.length-1:0):(t+(e.shiftKey?-1:1)+focusable.length)%focusable.length;focusable[i].focus({preventScroll:true})}};
  }
  $('signalBuildFromResult').onclick=()=>{if(mode==='death'&&!$('v12dead')&&!$('v6reward')?.classList.contains('on'))open(save.lastRun12,$('signalBuildFromResult'))};
  return{valid,open,snapshot,block:()=>blocks++,chest:()=>chests++,streak:n=>{best=Math.max(best,n)},pick:n=>{if(typeof n!=='string')return;picks++;cards.push(n.slice(0,96));if(cards.length>12)cards.shift()}};
